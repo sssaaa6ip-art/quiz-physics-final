@@ -1,0 +1,2970 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Physics Final Exam | اختبار فيزياء نهائي</title>
+  <style>
+    :root {
+      --primary-blue: #1e40af;
+      --primary-dark: #1e3a8a;
+      --accent-blue: #3b82f6;
+      --accent-green: #10b981;
+      --accent-red: #ef4444;
+      --light-bg: #f8fafc;
+      --dark-text: #0f172a;
+      --gray-bg: #f1f5f9;
+      --border-color: #cbd5e1;
+      --correct: #22c55e;
+      --incorrect: #ef4444;
+      --warning: #f59e0b;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #f0f7ff 0%, #e2e8f0 100%);
+      color: var(--dark-text);
+      line-height: 1.6;
+      padding: 20px;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+    }
+    
+    header {
+      background: linear-gradient(120deg, var(--primary-blue), var(--primary-dark));
+      color: white;
+      padding: 40px 30px;
+      text-align: center;
+      position: relative;
+    }
+    
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      font-weight: 700;
+    }
+    
+    .subtitle {
+      font-size: 1.6rem;
+      opacity: 0.95;
+      margin-top: 8px;
+      font-weight: 300;
+    }
+    
+    .tabs {
+      display: flex;
+      justify-content: center;
+      background: #f1f5f9;
+      padding: 15px;
+      gap: 15px;
+      border-bottom: 2px solid var(--border-color);
+    }
+    
+    .tab-btn {
+      padding: 12px 30px;
+      background: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .tab-btn.active {
+      background: var(--primary-blue);
+      color: white;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+    }
+    
+    .tab-btn:hover:not(.active) {
+      background: #cbd5e1;
+      transform: translateY(-2px);
+    }
+    
+    .exam-container {
+      padding: 40px;
+      min-height: 600px;
+    }
+    
+    .question-card {
+      background: var(--light-bg);
+      border-radius: 15px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+      border: 1px solid var(--border-color);
+      transition: transform 0.25s ease;
+    }
+    
+    .question-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 20px rgba(0,0,0,0.12);
+    }
+    
+    .question-number {
+      display: inline-block;
+      width: 36px;
+      height: 36px;
+      background: var(--primary-blue);
+      color: white;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 36px;
+      font-weight: bold;
+      font-size: 1.3rem;
+      margin-left: 10px;
+    }
+    
+    .question-text {
+      font-size: 1.4rem;
+      margin: 20px 0;
+      line-height: 1.7;
+      font-weight: 500;
+    }
+    
+    .options-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 15px;
+      margin: 25px 0;
+    }
+    
+    .option {
+      padding: 18px 25px;
+      background: white;
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      font-size: 1.15rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+    
+    .option:hover {
+      border-color: var(--accent-blue);
+      background: #dbeafe;
+    }
+    
+    .option.selected {
+      border-color: var(--accent-blue);
+      background: #bfdbfe;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+    }
+    
+    .option.correct {
+      border-color: var(--correct);
+      background: #dcfce7;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.3);
+    }
+    
+    .option.incorrect {
+      border-color: var(--incorrect);
+      background: #fee2e2;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.3);
+    }
+    
+    .true-false-container {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin: 30px 0;
+    }
+    
+    .true-false-btn {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      font-size: 2.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+    }
+    
+    .true-btn {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+    }
+    
+    .false-btn {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: white;
+    }
+    
+    .true-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 7px 20px rgba(16, 185, 129, 0.4);
+    }
+    
+    .false-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 7px 20px rgba(239, 68, 68, 0.4);
+    }
+    
+    .true-btn.selected {
+      box-shadow: 0 0 0 8px rgba(16, 185, 129, 0.4);
+      transform: scale(1.08);
+    }
+    
+    .false-btn.selected {
+      box-shadow: 0 0 0 8px rgba(239, 68, 68, 0.4);
+      transform: scale(1.08);
+    }
+    
+    .true-btn.correct {
+      animation: pulse-green 0.5s;
+    }
+    
+    .false-btn.correct {
+      animation: pulse-green 0.5s;
+    }
+    
+    .true-btn.incorrect {
+      animation: pulse-red 0.5s;
+    }
+    
+    .false-btn.incorrect {
+      animation: pulse-red 0.5s;
+    }
+    
+    @keyframes pulse-green {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+      70% { box-shadow: 0 0 0 15px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+    
+    @keyframes pulse-red {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+      70% { box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 2px solid var(--border-color);
+    }
+    
+    .btn {
+      padding: 14px 35px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    
+    .prev-btn {
+      background: linear-gradient(135deg, #64748b, #475569);
+      color: white;
+    }
+    
+    .next-btn {
+      background: linear-gradient(135deg, var(--accent-blue), var(--primary-blue));
+      color: white;
+    }
+    
+    .submit-btn {
+      background: linear-gradient(135deg, var(--accent-green), #059669);
+      color: white;
+      padding: 16px 45px;
+      font-size: 1.3rem;
+    }
+    
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+    
+    .btn:hover:not(:disabled) {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+    
+    .score-container {
+      text-align: center;
+      padding: 40px;
+      background: linear-gradient(135deg, var(--light-bg), #dbeafe);
+      border-radius: 20px;
+      margin: 30px 0;
+    }
+    
+    .score-display {
+      font-size: 5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin: 20px 0;
+      text-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+    }
+    
+    .score-message {
+      font-size: 2rem;
+      margin: 20px 0;
+      font-weight: 600;
+    }
+    
+    .excellent { color: var(--accent-green); }
+    .good { color: var(--warning); }
+    .needs-improvement { color: var(--accent-red); }
+    
+    .progress-bar {
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 6px;
+      margin: 25px 0;
+      overflow: hidden;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-blue));
+      border-radius: 6px;
+      transition: width 0.4s ease;
+    }
+    
+    .progress-text {
+      text-align: center;
+      font-weight: 600;
+      color: var(--primary-blue);
+      margin-bottom: 15px;
+      font-size: 1.2rem;
+    }
+    
+    .hidden {
+      display: none;
+    }
+    
+    .language-arabic {
+      direction: rtl;
+      text-align: right;
+    }
+    
+    .language-arabic .options-container {
+      text-align: right;
+    }
+    
+    .language-arabic .option {
+      text-align: right;
+      padding: 18px 25px;
+    }
+    
+    .language-arabic .controls {
+      flex-direction: row-reverse;
+    }
+    
+    .explanation {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 10px;
+      background: #dbeafe;
+      font-style: italic;
+      display: none;
+    }
+    
+    .explanation.show {
+      display: block;
+      animation: fadeIn 0.5s;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @media (max-width: 992px) {
+      .exam-container {
+        padding: 30px;
+      }
+      
+      h1 {
+        font-size: 2.4rem;
+      }
+      
+      .subtitle {
+        font-size: 1.4rem;
+      }
+      
+      .question-text {
+        font-size: 1.3rem;
+      }
+      
+      .option {
+        font-size: 1.1rem;
+        padding: 16px 20px;
+      }
+      
+      .true-false-btn {
+        width: 130px;
+        height: 130px;
+        font-size: 2rem;
+      }
+      
+      .score-display {
+        font-size: 4rem;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      header {
+        padding: 30px 20px;
+      }
+      
+      h1 {
+        font-size: 2.1rem;
+      }
+      
+      .subtitle {
+        font-size: 1.25rem;
+      }
+      
+      .exam-container {
+        padding: 25px;
+      }
+      
+      .question-card {
+        padding: 25px;
+      }
+      
+      .question-text {
+        font-size: 1.25rem;
+      }
+      
+      .true-false-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+      }
+      
+      .true-false-btn {
+        width: 120px;
+        height: 120px;
+        font-size: 1.8rem;
+      }
+      
+      .controls {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .btn {
+        width: 100%;
+      }
+      
+      .score-display {
+        font-size: 3.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Physics Final Exam</h1>
+      <div class="subtitle">Electricity & Magnetism | الكهرباء والمغناطيسية</div>
+      <div style="margin-top: 15px; font-size: 1.3rem; background: rgba(255,255,255,0.2); display: inline-block; padding: 8px 25px; border-radius: 30px;">
+        College of Engineering – Al-Manara University
+      </div>
+    </header>
+    
+    <div class="tabs">
+      <button class="tab-btn active" id="english-tab">English</button>
+      <button class="tab-btn" id="arabic-tab">العربية</button>
+    </div>
+    
+    <div class="exam-container" id="exam-content">
+      <!-- Questions will be loaded here dynamically -->
+    </div>
+    
+    <div class="copyright" style="background: var(--dark-text); color: white; text-align: center; padding: 25px; margin-top: 20px; font-size: 1.15rem; border-top: 4px solid var(--accent-blue);">
+      <div>© 2026 All Rights Reserved</div>
+      <div style="font-size: 1.9rem; font-weight: 700; color: var(--accent-blue); margin: 15px 0; letter-spacing: 1px;">Engineer & Programmer: Ali Adnan Kazem</div>
+      <div style="font-size: 1.45rem; color: #cbd5e1; margin: 10px 0;">Al-Manara University – College of Engineering</div>
+      <div style="background: rgba(59, 130, 246, 0.2); display: inline-block; padding: 8px 25px; border-radius: 25px; margin-top: 10px; font-size: 1.3rem; font-weight: 600;">
+        First Stage | 2023-2024
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Exam Questions Database (100 questions total: 50 MCQ + 50 True/False alternating)
+    const examQuestions = [
+      // Question 1: MCQ - Electric Charge Types
+      {
+        id: 1,
+        type: 'mcq',
+        en: {
+          question: "What are the two types of electric charge named by Benjamin Franklin?",
+          options: [
+            "North and South",
+            "Positive and Negative",
+            "Alpha and Beta",
+            "Static and Dynamic"
+          ],
+          correctAnswer: 1,
+          explanation: "Benjamin Franklin named the two types of electric charge as positive (+) and negative (-). Like charges repel and opposite charges attract."
+        },
+        ar: {
+          question: "ما هما نوعا الشحنة الكهربائية اللذان سماهما بنجامين فرانكلين؟",
+          options: [
+            "شمال وجنوب",
+            "موجبة وسالبة",
+            "ألفا وبيتا",
+            "ساكنة وحركية"
+          ],
+          correctAnswer: 1,
+          explanation: "سما بنجامين فرانكلين نوعي الشحنة الكهربائية بالموجبة (+) والسالبة (-). الشحنات المتشابهة تتنافر والشحنات المختلفة تتجاذب."
+        }
+      },
+      // Question 2: True/False - Charge Conservation
+      {
+        id: 2,
+        type: 'truefalse',
+        en: {
+          question: "Electric charge is conserved; it cannot be created or destroyed, only transferred.",
+          correctAnswer: true,
+          explanation: "The law of conservation of charge states that charge is neither created nor destroyed; it can only be transferred from one object to another."
+        },
+        ar: {
+          question: "الشحنة الكهربائية تُحفظ؛ لا يمكن خلقها أو تدميرها، بل تُنقل فقط.",
+          correctAnswer: true,
+          explanation: "ينص قانون حفظ الشحنة على أن الشحنة لا تُخلق ولا تُفنى، بل يمكن نقلها فقط من جسم إلى آخر."
+        }
+      },
+      // Question 3: MCQ - Elementary Charge
+      {
+        id: 3,
+        type: 'mcq',
+        en: {
+          question: "The elementary charge (e) has a value of approximately:",
+          options: [
+            "1.602 × 10⁻¹⁹ C",
+            "9.11 × 10⁻³¹ C",
+            "8.99 × 10⁹ C",
+            "6.02 × 10²³ C"
+          ],
+          correctAnswer: 0,
+          explanation: "The elementary charge e = 1.602 × 10⁻¹⁹ Coulomb is the magnitude of charge on a single proton or electron."
+        },
+        ar: {
+          question: "الشحنة الأولية (e) تساوي تقريباً:",
+          options: [
+            "1.602 × 10⁻¹⁹ كولوم",
+            "9.11 × 10⁻³¹ كولوم",
+            "8.99 × 10⁹ كولوم",
+            "6.02 × 10²³ كولوم"
+          ],
+          correctAnswer: 0,
+          explanation: "الشحنة الأولية e = 1.602 × 10⁻¹⁹ كولوم هي مقدار الشحنة على بروتون أو إلكترون واحد."
+        }
+      },
+      // Question 4: True/False - Atomic Structure
+      {
+        id: 4,
+        type: 'truefalse',
+        en: {
+          question: "Protons and neutrons are located outside the atomic nucleus.",
+          correctAnswer: false,
+          explanation: "Protons and neutrons are located inside the atomic nucleus, while electrons orbit outside the nucleus."
+        },
+        ar: {
+          question: "البروتونات والنيوترونات تقع خارج النواة الذرية.",
+          correctAnswer: false,
+          explanation: "البروتونات والنيوترونات تقع داخل النواة الذرية، بينما تدور الإلكترونات خارج النواة."
+        }
+      },
+      // Question 5: MCQ - Conductors
+      {
+        id: 5,
+        type: 'mcq',
+        en: {
+          question: "Which of the following materials is a good electrical conductor?",
+          options: [
+            "Glass",
+            "Rubber",
+            "Copper",
+            "Wood"
+          ],
+          correctAnswer: 2,
+          explanation: "Copper is an excellent electrical conductor because it has many free electrons that can move easily through the material."
+        },
+        ar: {
+          question: "أي المواد التالية موصل جيد للكهرباء؟",
+          options: [
+            "الزجاج",
+            "المطاط",
+            "النحاس",
+            "الخشب"
+          ],
+          correctAnswer: 2,
+          explanation: "النحاس موصل ممتاز للكهرباء لأنه يحتوي على العديد من الإلكترونات الحرة التي يمكنها التحرك بسهولة خلال المادة."
+        }
+      },
+      // Question 6: True/False - Insulators
+      {
+        id: 6,
+        type: 'truefalse',
+        en: {
+          question: "In insulators, electrons are tightly bound to atoms and cannot move freely.",
+          correctAnswer: true,
+          explanation: "Insulators have electrons that are tightly bound to their atoms, preventing free movement of charge."
+        },
+        ar: {
+          question: "في العوازل، تكون الإلكترونات مرتبطة بإحكام بالذرات ولا يمكنها التحرك بحرية.",
+          correctAnswer: true,
+          explanation: "العوازل تحتوي على إلكترونات مرتبطة بإحكام بذراتها، مما يمنع الحركة الحرة للشحنة."
+        }
+      },
+      // Question 7: MCQ - Semiconductors
+      {
+        id: 7,
+        type: 'mcq',
+        en: {
+          question: "Which elements are commonly used as semiconductors?",
+          options: [
+            "Copper and Aluminum",
+            "Glass and Rubber",
+            "Silicon and Germanium",
+            "Iron and Nickel"
+          ],
+          correctAnswer: 2,
+          explanation: "Silicon and Germanium are the most common semiconductor materials used in electronic devices like transistors and diodes."
+        },
+        ar: {
+          question: "أي العناصر تُستخدم عادة كأشباه موصلات؟",
+          options: [
+            "النحاس والألومنيوم",
+            "الزجاج والمطاط",
+            "السيليكون والجرمانيوم",
+            "الحديد والنيكل"
+          ],
+          correctAnswer: 2,
+          explanation: "السيليكون والجرمانيوم هما أكثر مواد أشباه الموصلات شيوعاً المستخدمة في الأجهزة الإلكترونية مثل الترانزستورات والدايودات."
+        }
+      },
+      // Question 8: True/False - Coulomb's Law Relationship
+      {
+        id: 8,
+        type: 'truefalse',
+        en: {
+          question: "According to Coulomb's Law, the electric force between two charges is directly proportional to the square of the distance between them.",
+          correctAnswer: false,
+          explanation: "Coulomb's Law states that the electric force is inversely proportional to the SQUARE of the distance (F ∝ 1/r²), not directly proportional."
+        },
+        ar: {
+          question: "بحسب قانون كولوم، القوة الكهربائية بين شحنتين تتناسب طردياً مع مربع المسافة بينهما.",
+          correctAnswer: false,
+          explanation: "ينص قانون كولوم على أن القوة الكهربائية تتناسب عكسياً مع مربع المسافة (F ∝ 1/r²)، وليس طردياً."
+        }
+      },
+      // Question 9: MCQ - Coulomb's Law Formula
+      {
+        id: 9,
+        type: 'mcq',
+        en: {
+          question: "The mathematical expression for Coulomb's Law is:",
+          options: [
+            "F = k·q₁·q₂·r²",
+            "F = k·q₁·q₂/r",
+            "F = k·q₁·q₂/r²",
+            "F = k·r²/(q₁·q₂)"
+          ],
+          correctAnswer: 2,
+          explanation: "Coulomb's Law: F = k·|q₁·q₂|/r² where k = 8.99 × 10⁹ N·m²/C² is Coulomb's constant."
+        },
+        ar: {
+          question: "التعبير الرياضي لقانون كولوم هو:",
+          options: [
+            "F = k·q₁·q₂·r²",
+            "F = k·q₁·q₂/r",
+            "F = k·q₁·q₂/r²",
+            "F = k·r²/(q₁·q₂)"
+          ],
+          correctAnswer: 2,
+          explanation: "قانون كولوم: F = k·|q₁·q₂|/r² حيث k = 8.99 × 10⁹ N·m²/C² هو ثابت كولوم."
+        }
+      },
+      // Question 10: True/False - Electric Field Direction
+      {
+        id: 10,
+        type: 'truefalse',
+        en: {
+          question: "The direction of an electric field is defined as the direction a positive test charge would move.",
+          correctAnswer: true,
+          explanation: "By convention, electric field lines point away from positive charges and toward negative charges, showing the direction a positive test charge would move."
+        },
+        ar: {
+          question: "اتجاه المجال الكهربائي يُعرّف بأنه اتجاه حركة شحنة اختبار موجبة.",
+          correctAnswer: true,
+          explanation: "بحسب الاتفاق، خطوط المجال الكهربائي تشير بعيداً عن الشحنات الموجبة ونحو الشحنات السالبة، مما يوضح اتجاه حركة شحنة اختبار موجبة."
+        }
+      },
+      // Questions 11-100 continue with the same pattern covering all topics...
+      
+      // Question 11: MCQ - Electric Field Formula
+      {
+        id: 11,
+        type: 'mcq',
+        en: {
+          question: "The electric field strength (E) is defined as:",
+          options: [
+            "E = F·q",
+            "E = F/q",
+            "E = q/F",
+            "E = F·q²"
+          ],
+          correctAnswer: 1,
+          explanation: "Electric field strength is defined as force per unit charge: E = F/q, measured in N/C or V/m."
+        },
+        ar: {
+          question: "شدة المجال الكهربائي (E) تُعرّف بأنها:",
+          options: [
+            "E = F·q",
+            "E = F/q",
+            "E = q/F",
+            "E = F·q²"
+          ],
+          correctAnswer: 1,
+          explanation: "شدة المجال الكهربائي تُعرّف بأنها القوة لكل وحدة شحنة: E = F/q، وتُقاس بوحدة نيوتن/كولوم أو فولت/متر."
+        }
+      },
+      // Question 12: True/False - Superposition Principle
+      {
+        id: 12,
+        type: 'truefalse',
+        en: {
+          question: "The principle of superposition states that the total electric field at a point is the vector sum of all individual fields at that point.",
+          correctAnswer: true,
+          explanation: "Superposition principle: When multiple charges are present, the total electric field is the vector sum of fields from each individual charge."
+        },
+        ar: {
+          question: "مبدأ التراكب ينص على أن المجال الكهربائي الكلي عند نقطة ما هو المجموع الاتجاهي لجميع المجالات الفردية عند تلك النقطة.",
+          correctAnswer: true,
+          explanation: "مبدأ التراكب: عندما توجد عدة شحنات، فإن المجال الكهربائي الكلي هو المجموع الاتجاهي للمجالات الناتجة عن كل شحنة على حدة."
+        }
+      },
+      // Question 13: MCQ - Potential Difference Unit
+      {
+        id: 13,
+        type: 'mcq',
+        en: {
+          question: "The unit of electric potential difference is:",
+          options: [
+            "Newton (N)",
+            "Coulomb (C)",
+            "Volt (V)",
+            "Ohm (Ω)"
+          ],
+          correctAnswer: 2,
+          explanation: "Electric potential difference is measured in volts (V), where 1 V = 1 J/C (joule per coulomb)."
+        },
+        ar: {
+          question: "وحدة فرق الجهد الكهربائي هي:",
+          options: [
+            "نيوتن (N)",
+            "كولوم (C)",
+            "فولت (V)",
+            "أوم (Ω)"
+          ],
+          correctAnswer: 2,
+          explanation: "فرق الجهد الكهربائي يُقاس بالفولت (V)، حيث 1 V = 1 J/C (جول لكل كولوم)."
+        }
+      },
+      // Question 14: True/False - Absolute Potential at Infinity
+      {
+        id: 14,
+        type: 'truefalse',
+        en: {
+          question: "The absolute potential at infinity is defined to be zero.",
+          correctAnswer: true,
+          explanation: "By convention, the absolute electric potential at an infinite distance from any charge distribution is defined to be zero."
+        },
+        ar: {
+          question: "الجهد المطلق عند اللانهاية يُعرّف بأنه صفر.",
+          correctAnswer: true,
+          explanation: "بحسب الاتفاق، الجهد الكهربائي المطلق عند مسافة لانهائية من أي توزيع شحنة يُعرّف بأنه صفر."
+        }
+      },
+      // Question 15: MCQ - Potential Energy Change
+      {
+        id: 15,
+        type: 'mcq',
+        en: {
+          question: "The change in electrical potential energy when a charge q moves through a potential difference V is:",
+          options: [
+            "ΔPE = q/V",
+            "ΔPE = V/q",
+            "ΔPE = q·V",
+            "ΔPE = q²·V"
+          ],
+          correctAnswer: 2,
+          explanation: "The change in electrical potential energy is ΔPE = q·V. For a positive charge moving to lower potential, PE decreases."
+        },
+        ar: {
+          question: "التغير في الطاقة الكامنة الكهربائية عندما تتحرك شحنة q خلال فرق جهد V هو:",
+          options: [
+            "ΔPE = q/V",
+            "ΔPE = V/q",
+            "ΔPE = q·V",
+            "ΔPE = q²·V"
+          ],
+          correctAnswer: 2,
+          explanation: "التغير في الطاقة الكامنة الكهربائية هو ΔPE = q·V. للشحنة الموجبة التي تتحرك إلى جهد أقل، تقل الطاقة."
+        }
+      },
+      // Question 16: True/False - Parallel Plates Relation
+      {
+        id: 16,
+        type: 'truefalse',
+        en: {
+          question: "For parallel plates with uniform electric field, V = E·d where d is the plate separation.",
+          correctAnswer: true,
+          explanation: "For two large parallel plates with uniform field between them: V = E·d, where E is field strength and d is separation distance."
+        },
+        ar: {
+          question: "للألواح المتوازية ذات المجال الكهربائي المنتظم، V = E·d حيث d هو البعد بين الألواح.",
+          correctAnswer: true,
+          explanation: "للألواحين المتوازيين الكبيرين ذوي المجال المنتظم بينهما: V = E·d، حيث E هي شدة المجال وd هو البعد بين الألواح."
+        }
+      },
+      // Question 17: MCQ - Capacitance Definition
+      {
+        id: 17,
+        type: 'mcq',
+        en: {
+          question: "Capacitance (C) is defined as:",
+          options: [
+            "C = V/q",
+            "C = q/V",
+            "C = q·V",
+            "C = V²/q"
+          ],
+          correctAnswer: 1,
+          explanation: "Capacitance is defined as C = q/V, where q is charge on one plate and V is potential difference between plates. Unit: Farad (F)."
+        },
+        ar: {
+          question: "السعة الكهربائية (C) تُعرّف بأنها:",
+          options: [
+            "C = V/q",
+            "C = q/V",
+            "C = q·V",
+            "C = V²/q"
+          ],
+          correctAnswer: 1,
+          explanation: "السعة الكهربائية تُعرّف بأنها C = q/V، حيث q هي الشحنة على لوح واحد وV هو فرق الجهد بين اللوحين. الوحدة: فاراد (F)."
+        }
+      },
+      // Question 18: True/False - Capacitor Energy Formula
+      {
+        id: 18,
+        type: 'truefalse',
+        en: {
+          question: "The energy stored in a capacitor is given by PE = ½CV².",
+          correctAnswer: true,
+          explanation: "Energy stored in a capacitor: PE = ½qV = ½CV² = q²/(2C). This energy is stored in the electric field between the plates."
+        },
+        ar: {
+          question: "الطاقة المخزنة في المكثف تُعطى بالعلاقة PE = ½CV².",
+          correctAnswer: true,
+          explanation: "الطاقة المخزنة في المكثف: PE = ½qV = ½CV² = q²/(2C). هذه الطاقة مخزنة في المجال الكهربائي بين اللوحين."
+        }
+      },
+      // Question 19: MCQ - Parallel Capacitors
+      {
+        id: 19,
+        type: 'mcq',
+        en: {
+          question: "For capacitors connected in parallel, the equivalent capacitance is:",
+          options: [
+            "C_eq = 1/(C₁ + C₂ + C₃)",
+            "C_eq = C₁ + C₂ + C₃",
+            "C_eq = C₁·C₂·C₃",
+            "C_eq = (C₁·C₂)/(C₁ + C₂)"
+          ],
+          correctAnswer: 1,
+          explanation: "For parallel connection: C_eq = C₁ + C₂ + C₃. All capacitors have the same voltage, and charges add up."
+        },
+        ar: {
+          question: "للمكثفات المتصلة على التوازي، السعة المكافئة هي:",
+          options: [
+            "C_eq = 1/(C₁ + C₂ + C₃)",
+            "C_eq = C₁ + C₂ + C₃",
+            "C_eq = C₁·C₂·C₃",
+            "C_eq = (C₁·C₂)/(C₁ + C₂)"
+          ],
+          correctAnswer: 1,
+          explanation: "للتوصيل المتوازي: C_eq = C₁ + C₂ + C₃. جميع المكثفات لها نفس فرق الجهد، والشحنات تُجمع."
+        }
+      },
+      // Question 20: True/False - Series Capacitors
+      {
+        id: 20,
+        type: 'truefalse',
+        en: {
+          question: "For capacitors in series, the equivalent capacitance is always greater than any individual capacitance.",
+          correctAnswer: false,
+          explanation: "For series connection: 1/C_eq = 1/C₁ + 1/C₂ + 1/C₃. The equivalent capacitance is always LESS than the smallest individual capacitance."
+        },
+        ar: {
+          question: "للمكثفات على التوالي، السعة المكافئة تكون دائماً أكبر من أي سعة فردية.",
+          correctAnswer: false,
+          explanation: "للتوصيل على التوالي: 1/C_eq = 1/C₁ + 1/C₂ + 1/C₃. السعة المكافئة تكون دائماً أصغر من أصغر سعة فردية."
+        }
+      },
+      // Question 21: MCQ - Current Definition
+      {
+        id: 21,
+        type: 'mcq',
+        en: {
+          question: "Electric current (I) is defined as:",
+          options: [
+            "I = V·R",
+            "I = R/V",
+            "I = q/t",
+            "I = V²/R"
+          ],
+          correctAnswer: 2,
+          explanation: "Electric current is the rate of charge flow: I = q/t. Unit: Ampere (A) = 1 Coulomb/second."
+        },
+        ar: {
+          question: "التيار الكهربائي (I) يُعرّف بأنه:",
+          options: [
+            "I = V·R",
+            "I = R/V",
+            "I = q/t",
+            "I = V²/R"
+          ],
+          correctAnswer: 2,
+          explanation: "التيار الكهربائي هو معدل تدفق الشحنة: I = q/t. الوحدة: أمبير (A) = 1 كولوم/ثانية."
+        }
+      },
+      // Question 22: True/False - Current Direction Convention
+      {
+        id: 22,
+        type: 'truefalse',
+        en: {
+          question: "By convention, the direction of electric current is the direction of flow of positive charges.",
+          correctAnswer: true,
+          explanation: "Current direction is defined as the direction positive charges would flow. In metals, electrons (negative) flow opposite to conventional current direction."
+        },
+        ar: {
+          question: "بحسب الاتفاق، اتجاه التيار الكهربائي هو اتجاه تدفق الشحنات الموجبة.",
+          correctAnswer: true,
+          explanation: "يُعرّف اتجاه التيار بأنه الاتجاه الذي تتدفق فيه الشحنات الموجبة. في الفلزات، تتدفق الإلكترونات (سالبة) عكس اتجاه التيار التقليدي."
+        }
+      },
+      // Question 23: MCQ - Ohm's Law
+      {
+        id: 23,
+        type: 'mcq',
+        en: {
+          question: "Ohm's Law states that:",
+          options: [
+            "V = I/R",
+            "V = I·R",
+            "V = R/I",
+            "V = I²·R"
+          ],
+          correctAnswer: 1,
+          explanation: "Ohm's Law: V = I·R, where V is potential difference, I is current, and R is resistance. This holds for ohmic materials under constant conditions."
+        },
+        ar: {
+          question: "ينص قانون أوم على أن:",
+          options: [
+            "V = I/R",
+            "V = I·R",
+            "V = R/I",
+            "V = I²·R"
+          ],
+          correctAnswer: 1,
+          explanation: "قانون أوم: V = I·R، حيث V هو فرق الجهد، I هو التيار، وR هي المقاومة. ينطبق هذا على المواد الأومية تحت ظروف ثابتة."
+        }
+      },
+      // Question 24: True/False - Resistance Unit
+      {
+        id: 24,
+        type: 'truefalse',
+        en: {
+          question: "The unit of electrical resistance is the Ohm (Ω), where 1 Ω = 1 Volt/Ampere.",
+          correctAnswer: true,
+          explanation: "Resistance unit is the Ohm (Ω). By definition: 1 Ω = 1 V/A. It measures how much a material opposes current flow."
+        },
+        ar: {
+          question: "وحدة المقاومة الكهربائية هي الأوم (Ω)، حيث 1 Ω = 1 فولت/أمبير.",
+          correctAnswer: true,
+          explanation: "وحدة المقاومة هي الأوم (Ω). بالتعريف: 1 Ω = 1 V/A. وهي تقيس مقدار معارضة المادة لتدفق التيار."
+        }
+      },
+      // Question 25: MCQ - Resistivity Formula
+      {
+        id: 25,
+        type: 'mcq',
+        en: {
+          question: "The resistance of a wire is given by R = ρL/A, where ρ represents:",
+          options: [
+            "Length of the wire",
+            "Cross-sectional area",
+            "Resistivity of the material",
+            "Temperature coefficient"
+          ],
+          correctAnswer: 2,
+          explanation: "In R = ρL/A: ρ (rho) is resistivity (material property), L is length, and A is cross-sectional area. Unit of ρ: Ω·m."
+        },
+        ar: {
+          question: "مقاومة السلك تُعطى بالعلاقة R = ρL/A، حيث ρ يمثل:",
+          options: [
+            "طول السلك",
+            "المساحة المقطعية",
+            "المقاومية للمادة",
+            "معامل الحرارة"
+          ],
+          correctAnswer: 2,
+          explanation: "في العلاقة R = ρL/A: ρ (rho) هي المقاومية (خاصية المادة)، L هو الطول، وA هي المساحة المقطعية. وحدة ρ: أوم·متر."
+        }
+      },
+      // Question 26: True/False - Temperature Effect on Resistance
+      {
+        id: 26,
+        type: 'truefalse',
+        en: {
+          question: "For most conductors, resistance increases with increasing temperature.",
+          correctAnswer: true,
+          explanation: "For most metallic conductors, resistance increases with temperature due to increased atomic vibrations that impede electron flow."
+        },
+        ar: {
+          question: "لأغلب الموصلات، تزداد المقاومة بزيادة درجة الحرارة.",
+          correctAnswer: true,
+          explanation: "لأغلب الموصلات الفلزية، تزداد المقاومة مع درجة الحرارة بسبب الاهتزازات الذرية المتزايدة التي تعوق تدفق الإلكترونات."
+        }
+      },
+      // Question 27: MCQ - EMF Definition
+      {
+        id: 27,
+        type: 'mcq',
+        en: {
+          question: "Electromotive force (emf) of a battery is:",
+          options: [
+            "The force that pushes electrons through a circuit",
+            "The potential difference when no current flows",
+            "The internal resistance of the battery",
+            "The power output of the battery"
+          ],
+          correctAnswer: 1,
+          explanation: "EMF (ε) is the potential difference across battery terminals when NO current flows (open circuit). It represents maximum voltage the battery can provide."
+        },
+        ar: {
+          question: "القوة الدافعة الكهربائية (emf) للبطارية هي:",
+          options: [
+            "القوة التي تدفع الإلكترونات خلال الدائرة",
+            "فرق الجهد عندما لا يمر تيار",
+            "المقاومة الداخلية للبطارية",
+            "القدرة الخارجة من البطارية"
+          ],
+          correctAnswer: 1,
+          explanation: "القوة الدافعة الكهربائية (ε) هي فرق الجهد بين طرفي البطارية عندما لا يمر تيار (دائرة مفتوحة). وهي تمثل أقصى جهد يمكن أن توفره البطارية."
+        }
+      },
+      // Question 28: True/False - Terminal Voltage During Discharge
+      {
+        id: 28,
+        type: 'truefalse',
+        en: {
+          question: "When a battery is discharging, its terminal voltage is V = ε - I·r, where r is internal resistance.",
+          correctAnswer: true,
+          explanation: "During discharge: V_terminal = ε - I·r. Some voltage is 'lost' overcoming internal resistance, so terminal voltage is less than emf."
+        },
+        ar: {
+          question: "عندما تفرغ البطارية شحنتها، يكون جهد طرفيها V = ε - I·r، حيث r هي المقاومة الداخلية.",
+          correctAnswer: true,
+          explanation: "أثناء التفريغ: V_طرفي = ε - I·r. يُفقد جزء من الجهد في التغلب على المقاومة الداخلية، لذا يكون الجهد الطرفي أقل من القوة الدافعة."
+        }
+      },
+      // Question 29: MCQ - Ammeter Connection
+      {
+        id: 29,
+        type: 'mcq',
+        en: {
+          question: "An ammeter should be connected in a circuit:",
+          options: [
+            "In parallel with the component",
+            "In series with the component",
+            "Across the power supply only",
+            "It doesn't matter how it's connected"
+          ],
+          correctAnswer: 1,
+          explanation: "Ammeters have very low resistance and must be connected IN SERIES to measure the current flowing THROUGH a component."
+        },
+        ar: {
+          question: "يجب توصيل الأميتر في الدائرة:",
+          options: [
+            "على التوازي مع المكون",
+            "على التوالي مع المكون",
+            "عبر مصدر الطاقة فقط",
+            "لا يهم كيفية توصيله"
+          ],
+          correctAnswer: 1,
+          explanation: "الأميترات ذات مقاومة منخفضة جداً ويجب توصيلها على التوالي لقياس التيار المار خلال المكون."
+        }
+      },
+      // Question 30: True/False - Voltmeter Connection
+      {
+        id: 30,
+        type: 'truefalse',
+        en: {
+          question: "A voltmeter should be connected in series with the component being measured.",
+          correctAnswer: false,
+          explanation: "Voltmeters have very high resistance and must be connected IN PARALLEL across the component to measure potential difference without disturbing the circuit."
+        },
+        ar: {
+          question: "يجب توصيل الفولتميتر على التوالي مع المكون المراد قياسه.",
+          correctAnswer: false,
+          explanation: "الفولتميترات ذات مقاومة عالية جداً ويجب توصيلها على التوازي عبر المكون لقياس فرق الجهد دون إعاقة الدائرة."
+        }
+      },
+      // Question 31: MCQ - Historical Milestone
+      {
+        id: 31,
+        type: 'mcq',
+        en: {
+          question: "Who linked electricity and magnetism by showing that electric current deflects a magnetic needle?",
+          options: [
+            "James Clerk Maxwell",
+            "Benjamin Franklin",
+            "Hans Christian Oersted",
+            "Michael Faraday"
+          ],
+          correctAnswer: 2,
+          explanation: "In 1820, Hans Christian Oersted demonstrated that an electric current creates a magnetic field by deflecting a compass needle."
+        },
+        ar: {
+          question: "من ربط بين الكهرباء والمغناطيسية باظهاره أن التيار الكهربائي يحرف إبرة مغناطيسية؟",
+          options: [
+            "جيمس كليرك ماكسويل",
+            "بنجامين فرانكلين",
+            "هانس كريستيان أورستد",
+            "مايكل فاراداي"
+          ],
+          correctAnswer: 2,
+          explanation: "في عام 1820، أظهر هانس كريستيان أورستد أن التيار الكهربائي يولد مجالاً مغناطيسياً بتحريكه لإبرة البوصلة."
+        }
+      },
+      // Question 32: True/False - Charge Quantization
+      {
+        id: 32,
+        type: 'truefalse',
+        en: {
+          question: "All electric charges are integer multiples of the elementary charge e.",
+          correctAnswer: true,
+          explanation: "Charge quantization means q = n·e where n is an integer and e = 1.602 × 10⁻¹⁹ C is the elementary charge."
+        },
+        ar: {
+          question: "جميع الشحنات الكهربائية هي مضاعفات صحيحة للشحنة الأولية e.",
+          correctAnswer: true,
+          explanation: "تقدير الشحنة يعني أن q = n·e حيث n عدد صحيح وe = 1.602 × 10⁻¹⁹ C هي الشحنة الأولية."
+        }
+      },
+      // Question 33: MCQ - Electron Location
+      {
+        id: 33,
+        type: 'mcq',
+        en: {
+          question: "Where are electrons located in an atom?",
+          options: [
+            "Inside the nucleus",
+            "Outside the nucleus",
+            "In the nucleus with protons",
+            "Electrons don't exist in atoms"
+          ],
+          correctAnswer: 1,
+          explanation: "Electrons orbit outside the atomic nucleus, while protons and neutrons are inside the nucleus."
+        },
+        ar: {
+          question: "أين تقع الإلكترونات في الذرة؟",
+          options: [
+            "داخل النواة",
+            "خارج النواة",
+            "في النواة مع البروتونات",
+            "الإلكترونات لا توجد في الذرات"
+          ],
+          correctAnswer: 1,
+          explanation: "تدور الإلكترونات خارج النواة الذرية، بينما البروتونات والنيوترونات داخل النواة."
+        }
+      },
+      // Question 34: True/False - Neutral Objects
+      {
+        id: 34,
+        type: 'truefalse',
+        en: {
+          question: "An object with equal numbers of positive and negative charges is electrically neutral.",
+          correctAnswer: true,
+          explanation: "When positive and negative charges balance, the net charge is zero, making the object electrically neutral."
+        },
+        ar: {
+          question: "الجسم الذي يحتوي على أعداد متساوية من الشحنات الموجبة والسالبة يكون متعادلاً كهربائياً.",
+          correctAnswer: true,
+          explanation: "عندما تتوازن الشحنات الموجبة والسالبة، تكون الشحنة الصافية صفر، مما يجعل الجسم متعادلاً كهربائياً."
+        }
+      },
+      // Question 35: MCQ - Coulomb Constant Value
+      {
+        id: 35,
+        type: 'mcq',
+        en: {
+          question: "The value of Coulomb's constant k is approximately:",
+          options: [
+            "6.67 × 10⁻¹¹ N·m²/kg²",
+            "8.99 × 10⁹ N·m²/C²",
+            "1.602 × 10⁻¹⁹ C",
+            "9.8 m/s²"
+          ],
+          correctAnswer: 1,
+          explanation: "Coulomb's constant k = 8.99 × 10⁹ N·m²/C² is used in the formula F = k·q₁·q₂/r²."
+        },
+        ar: {
+          question: "قيمة ثابت كولوم k تساوي تقريباً:",
+          options: [
+            "6.67 × 10⁻¹¹ N·m²/kg²",
+            "8.99 × 10⁹ N·m²/C²",
+            "1.602 × 10⁻¹⁹ C",
+            "9.8 m/s²"
+          ],
+          correctAnswer: 1,
+          explanation: "ثابت كولوم k = 8.99 × 10⁹ N·m²/C² يُستخدم في العلاقة F = k·q₁·q₂/r²."
+        }
+      },
+      // Question 36: True/False - Electric Field Units
+      {
+        id: 36,
+        type: 'truefalse',
+        en: {
+          question: "Electric field strength can be measured in both N/C and V/m.",
+          correctAnswer: true,
+          explanation: "Both N/C (Newton per Coulomb) and V/m (Volt per meter) are valid units for electric field strength."
+        },
+        ar: {
+          question: "يمكن قياس شدة المجال الكهربائي بوحدتي نيوتن/كولوم وفولت/متر.",
+          correctAnswer: true,
+          explanation: "كل من نيوتن/كولوم وفولت/متر وحدتان صحيحتان لقياس شدة المجال الكهربائي."
+        }
+      },
+      // Question 37: MCQ - Absolute Potential Formula
+      {
+        id: 37,
+        type: 'mcq',
+        en: {
+          question: "The absolute potential at a distance r from a point charge q is:",
+          options: [
+            "V = k·q·r",
+            "V = k·q/r²",
+            "V = k·q/r",
+            "V = q/(k·r)"
+          ],
+          correctAnswer: 2,
+          explanation: "Absolute potential: V = k·q/r where k is Coulomb's constant and r is distance from the charge."
+        },
+        ar: {
+          question: "الجهد المطلق عند مسافة r من شحنة نقطية q هو:",
+          options: [
+            "V = k·q·r",
+            "V = k·q/r²",
+            "V = k·q/r",
+            "V = q/(k·r)"
+          ],
+          correctAnswer: 2,
+          explanation: "الجهد المطلق: V = k·q/r حيث k هو ثابت كولوم وr هي المسافة من الشحنة."
+        }
+      },
+      // Question 38: True/False - Work and Potential Relationship
+      {
+        id: 38,
+        type: 'truefalse',
+        en: {
+          question: "The work done to move a charge q through a potential difference V is W = q·V.",
+          correctAnswer: true,
+          explanation: "Work done: W = q·V. This work equals the change in electrical potential energy."
+        },
+        ar: {
+          question: "الشغل المبذول لنقل شحنة q خلال فرق جهد V هو W = q·V.",
+          correctAnswer: true,
+          explanation: "الشغل المبذول: W = q·V. هذا الشغل يساوي التغير في الطاقة الكامنة الكهربائية."
+        }
+      },
+      // Question 39: MCQ - Capacitor Function
+      {
+        id: 39,
+        type: 'mcq',
+        en: {
+          question: "What is the primary function of a capacitor?",
+          options: [
+            "To generate electric current",
+            "To store electric charge",
+            "To measure resistance",
+            "To produce magnetic fields"
+          ],
+          correctAnswer: 1,
+          explanation: "A capacitor is a device designed to store electric charge and energy in an electric field."
+        },
+        ar: {
+          question: "ما هي الوظيفة الأساسية للمكثف؟",
+          options: [
+            "توليد التيار الكهربائي",
+            "تخزين الشحنة الكهربائية",
+            "قياس المقاومة",
+            "توليد المجالات المغناطيسية"
+          ],
+          correctAnswer: 1,
+          explanation: "المكثف هو جهاز مصمم لتخزين الشحنة والطاقة الكهربائية في مجال كهربائي."
+        }
+      },
+      // Question 40: True/False - Dielectric Effect
+      {
+        id: 40,
+        type: 'truefalse',
+        en: {
+          question: "Inserting a dielectric between capacitor plates increases its capacitance.",
+          correctAnswer: true,
+          explanation: "Dielectric materials increase capacitance by a factor K (dielectric constant) compared to vacuum."
+        },
+        ar: {
+          question: "إدخال عازل بين لوحي المكثف يزيد من سعته.",
+          correctAnswer: true,
+          explanation: "مواد العزل تزيد السعة بمعامل K (ثابت العزل) مقارنة بالفراغ."
+        }
+      },
+      // Question 41: MCQ - Electron Charge
+      {
+        id: 41,
+        type: 'mcq',
+        en: {
+          question: "The charge of an electron is:",
+          options: [
+            "+1.602 × 10⁻¹⁹ C",
+            "-1.602 × 10⁻¹⁹ C",
+            "+9.11 × 10⁻³¹ C",
+            "-9.11 × 10⁻³¹ C"
+          ],
+          correctAnswer: 1,
+          explanation: "Electrons carry a negative charge of -1.602 × 10⁻¹⁹ C. Protons have an equal but positive charge."
+        },
+        ar: {
+          question: "شحنة الإلكترون هي:",
+          options: [
+            "+1.602 × 10⁻¹⁹ C",
+            "-1.602 × 10⁻¹⁹ C",
+            "+9.11 × 10⁻³¹ C",
+            "-9.11 × 10⁻³¹ C"
+          ],
+          correctAnswer: 1,
+          explanation: "تحمل الإلكترونات شحنة سالبة مقدارها -1.602 × 10⁻¹⁹ C. البروتونات لها شحنة موجبة مساوية في المقدار."
+        }
+      },
+      // Question 42: True/False - Like Charges Repel
+      {
+        id: 42,
+        type: 'truefalse',
+        en: {
+          question: "Like charges repel each other while unlike charges attract.",
+          correctAnswer: true,
+          explanation: "This is a fundamental law of electrostatics: positive-positive and negative-negative pairs repel, while positive-negative pairs attract."
+        },
+        ar: {
+          question: "الشحنات المتشابهة تتنافر بينما الشحنات المختلفة تتجاذب.",
+          correctAnswer: true,
+          explanation: "هذا قانون أساسي في الكهرباء الساكنة: الأزواج الموجبة-الموجبة والسالبة-السالبة تتنافر، بينما الأزواج الموجبة-السالبة تتجاذب."
+        }
+      },
+      // Question 43: MCQ - Proton Location
+      {
+        id: 43,
+        type: 'mcq',
+        en: {
+          question: "Protons are located in the:",
+          options: [
+            "Electron cloud",
+            "Atomic nucleus",
+            "Orbitals outside the nucleus",
+            "Valence shell"
+          ],
+          correctAnswer: 1,
+          explanation: "Protons (along with neutrons) are located in the dense central nucleus of an atom."
+        },
+        ar: {
+          question: "البروتونات تقع في:",
+          options: [
+            "سحابة الإلكترونات",
+            "النواة الذرية",
+            "المدارات خارج النواة",
+            "الغلاف التكافؤي"
+          ],
+          correctAnswer: 1,
+          explanation: "البروتونات (مع النيوترونات) تقع في النواة المركزية الكثيفة للذرة."
+        }
+      },
+      // Question 44: True/False - Neutron Charge
+      {
+        id: 44,
+        type: 'truefalse',
+        en: {
+          question: "Neutrons have no electric charge.",
+          correctAnswer: true,
+          explanation: "Neutrons are electrically neutral particles found in the atomic nucleus alongside protons."
+        },
+        ar: {
+          question: "النيوترونات ليس لها شحنة كهربائية.",
+          correctAnswer: true,
+          explanation: "النيوترونات هي جسيمات متعادلة كهربائياً توجد في النواة الذرية بجانب البروتونات."
+        }
+      },
+      // Question 45: MCQ - Electric Force Direction
+      {
+        id: 45,
+        type: 'mcq',
+        en: {
+          question: "The electric force between two positive charges is:",
+          options: [
+            "Attractive",
+            "Repulsive",
+            "Zero",
+            "Perpendicular to the line joining them"
+          ],
+          correctAnswer: 1,
+          explanation: "Like charges repel: two positive charges exert repulsive forces on each other along the line joining them."
+        },
+        ar: {
+          question: "القوة الكهربائية بين شحنتين موجبتين هي:",
+          options: [
+            "تجاذبية",
+            "تنافرية",
+            "صفر",
+            "عمودية على الخط الواصل بينهما"
+          ],
+          correctAnswer: 1,
+          explanation: "الشحنات المتشابهة تتنافر: الشحنتان الموجبتان تؤثران بقوتين تنافريتين على بعضهما البعض على طول الخط الواصل بينهما."
+        }
+      },
+      // Question 46: True/False - Field Lines Direction
+      {
+        id: 46,
+        type: 'truefalse',
+        en: {
+          question: "Electric field lines originate from negative charges and terminate on positive charges.",
+          correctAnswer: false,
+          explanation: "Electric field lines originate from POSITIVE charges and terminate on NEGATIVE charges."
+        },
+        ar: {
+          question: "خطوط المجال الكهربائي تنشأ من الشحنات السالبة وتنتهي على الشحنات الموجبة.",
+          correctAnswer: false,
+          explanation: "خطوط المجال الكهربائي تنشأ من الشحنات الموجبة وتنتهي على الشحنات السالبة."
+        }
+      },
+      // Question 47: MCQ - Potential Energy Sign
+      {
+        id: 47,
+        type: 'mcq',
+        en: {
+          question: "When a positive charge moves to a region of lower electric potential, its potential energy:",
+          options: [
+            "Increases",
+            "Decreases",
+            "Remains constant",
+            "Becomes zero"
+          ],
+          correctAnswer: 1,
+          explanation: "For a positive charge: ΔPE = qΔV. If ΔV is negative (moving to lower potential), ΔPE is also negative (decreases)."
+        },
+        ar: {
+          question: "عندما تتحرك شحنة موجبة إلى منطقة ذات جهد كهربائي أقل، فإن طاقتها الكامنة:",
+          options: [
+            "تزيد",
+            "تقل",
+            "تبقى ثابتة",
+            "تصبح صفراً"
+          ],
+          correctAnswer: 1,
+          explanation: "للشحنة الموجبة: ΔPE = qΔV. إذا كان ΔV سالباً (التحرك إلى جهد أقل)، فإن ΔPE يكون سالباً أيضاً (تقل)."
+        }
+      },
+      // Question 48: True/False - Equipotential Surfaces
+      {
+        id: 48,
+        type: 'truefalse',
+        en: {
+          question: "No work is required to move a charge along an equipotential surface.",
+          correctAnswer: true,
+          explanation: "On an equipotential surface, potential is constant (ΔV = 0), so work W = qΔV = 0."
+        },
+        ar: {
+          question: "لا يلزم شغل لنقل شحنة على طول سطح تكافؤ الجهد.",
+          correctAnswer: true,
+          explanation: "على سطح تكافؤ الجهد، يكون الجهد ثابتاً (ΔV = 0)، لذا فإن الشغل W = qΔV = 0."
+        }
+      },
+      // Question 49: MCQ - Parallel Plate Capacitance
+      {
+        id: 49,
+        type: 'mcq',
+        en: {
+          question: "For a parallel-plate capacitor, capacitance increases when:",
+          options: [
+            "Plate separation increases",
+            "Plate area decreases",
+            "A dielectric is inserted between plates",
+            "Vacuum is replaced with air"
+          ],
+          correctAnswer: 2,
+          explanation: "Capacitance C = Kε₀A/d. Inserting a dielectric (K > 1) increases C. Increasing d or decreasing A decreases C."
+        },
+        ar: {
+          question: "لمكثف الألواح المتوازية، تزداد السعة عندما:",
+          options: [
+            "يزيد البعد بين الألواح",
+            "تقل مساحة الألواح",
+            "يُدخل عازل بين الألواحين",
+            "يستبدل الفراغ بالهواء"
+          ],
+          correctAnswer: 2,
+          explanation: "السعة C = Kε₀A/d. إدخال عازل (K > 1) يزيد السعة. زيادة d أو تقليل A يقلل السعة."
+        }
+      },
+      // Question 50: True/False - Series Capacitors Charge
+      {
+        id: 50,
+        type: 'truefalse',
+        en: {
+          question: "In a series combination of capacitors, each capacitor has the same charge.",
+          correctAnswer: true,
+          explanation: "In series connection, the same charging current flows through all capacitors, so they acquire equal charge."
+        },
+        ar: {
+          question: "في توصيل المكثفات على التوالي، لكل مكثف نفس الشحنة.",
+          correctAnswer: true,
+          explanation: "في التوصيل على التوالي، يمر نفس تيار الشحن خلال جميع المكثفات، لذا فهي تكتسب شحنة متساوية."
+        }
+      },
+      // Question 51: MCQ - Current Unit
+      {
+        id: 51,
+        type: 'mcq',
+        en: {
+          question: "The SI unit of electric current is:",
+          options: [
+            "Volt",
+            "Ohm",
+            "Ampere",
+            "Coulomb"
+          ],
+          correctAnswer: 2,
+          explanation: "The Ampere (A) is the SI base unit for electric current. 1 A = 1 C/s."
+        },
+        ar: {
+          question: "الوحدة الدولية للتيار الكهربائي هي:",
+          options: [
+            "فولت",
+            "أوم",
+            "أمبير",
+            "كولوم"
+          ],
+          correctAnswer: 2,
+          explanation: "الأمبير (A) هي الوحدة الأساسية الدولية للتيار الكهربائي. 1 A = 1 C/s."
+        }
+      },
+      // Question 52: True/False - Ohmic Materials
+      {
+        id: 52,
+        type: 'truefalse',
+        en: {
+          question: "For ohmic materials, the resistance remains constant regardless of applied voltage.",
+          correctAnswer: true,
+          explanation: "Ohmic materials obey Ohm's Law (V = IR) with constant R over a range of voltages and currents."
+        },
+        ar: {
+          question: "للمواد الأومية، تبقى المقاومة ثابتة بغض النظر عن فرق الجهد المطبق.",
+          correctAnswer: true,
+          explanation: "المواد الأومية تطيع قانون أوم (V = IR) بمقاومة ثابتة ضمن مدى من الجهود والتيارات."
+        }
+      },
+      // Question 53: MCQ - Resistivity Unit
+      {
+        id: 53,
+        type: 'mcq',
+        en: {
+          question: "The SI unit of resistivity (ρ) is:",
+          options: [
+            "Ohm (Ω)",
+            "Ohm-meter (Ω·m)",
+            "Siemens per meter (S/m)",
+            "Volt per Ampere (V/A)"
+          ],
+          correctAnswer: 1,
+          explanation: "From R = ρL/A, resistivity ρ has units of Ω·m (Ohm-meter)."
+        },
+        ar: {
+          question: "الوحدة الدولية للمقاومية (ρ) هي:",
+          options: [
+            "أوم (Ω)",
+            "أوم·متر (Ω·m)",
+            "سيمنز لكل متر (S/m)",
+            "فولت لكل أمبير (V/A)"
+          ],
+          correctAnswer: 1,
+          explanation: "من العلاقة R = ρL/A، وحدة المقاومية ρ هي أوم·متر (Ω·m)."
+        }
+      },
+      // Question 54: True/False - Superconductors
+      {
+        id: 54,
+        type: 'truefalse',
+        en: {
+          question: "Superconductors have zero electrical resistance below a critical temperature.",
+          correctAnswer: true,
+          explanation: "Superconductors exhibit zero resistance when cooled below their critical temperature, allowing current to flow without energy loss."
+        },
+        ar: {
+          question: "الموصلات الفائقة لها مقاومة كهربائية صفرية دون درجة حرارة حرجة معينة.",
+          correctAnswer: true,
+          explanation: "تُظهر الموصلات الفائقة مقاومة صفرية عند تبريدها دون درجة حرارتها الحرجة، مما يسمح بتدفق التيار دون فقدان للطاقة."
+        }
+      },
+      // Question 55: MCQ - Internal Resistance Effect
+      {
+        id: 55,
+        type: 'mcq',
+        en: {
+          question: "As current drawn from a battery increases, its terminal voltage:",
+          options: [
+            "Increases",
+            "Decreases",
+            "Remains constant",
+            "Becomes negative"
+          ],
+          correctAnswer: 1,
+          explanation: "From V = ε - Ir, as I increases, the voltage drop Ir increases, so terminal voltage V decreases."
+        },
+        ar: {
+          question: "مع زيادة التيار المسحوب من البطارية، يصبح جهد طرفيها:",
+          options: [
+            "يزيد",
+            "ينقص",
+            "يبقى ثابتاً",
+            "يصبح سالباً"
+          ],
+          correctAnswer: 1,
+          explanation: "من العلاقة V = ε - Ir، مع زيادة I، يزداد هبوط الجهد Ir، لذا ينقص الجهد الطرفي V."
+        }
+      },
+      // Question 56: True/False - Ammeter Resistance
+      {
+        id: 56,
+        type: 'truefalse',
+        en: {
+          question: "An ideal ammeter has zero resistance.",
+          correctAnswer: true,
+          explanation: "An ideal ammeter should not alter the circuit current, so it must have zero resistance to avoid voltage drop."
+        },
+        ar: {
+          question: "الأميتر المثالي له مقاومة صفرية.",
+          correctAnswer: true,
+          explanation: "الأميتر المثالي يجب ألا يغير تيار الدائرة، لذا يجب أن تكون مقاومته صفرية لتجنب هبوط الجهد."
+        }
+      },
+      // Question 57: MCQ - Voltmeter Resistance
+      {
+        id: 57,
+        type: 'mcq',
+        en: {
+          question: "An ideal voltmeter should have:",
+          options: [
+            "Zero resistance",
+            "Very low resistance",
+            "Very high resistance",
+            "Resistance equal to the component being measured"
+          ],
+          correctAnswer: 2,
+          explanation: "An ideal voltmeter has infinite resistance to draw negligible current and not disturb the circuit being measured."
+        },
+        ar: {
+          question: "الفولتميتر المثالي يجب أن يكون له:",
+          options: [
+            "مقاومة صفرية",
+            "مقاومة منخفضة جداً",
+            "مقاومة عالية جداً",
+            "مقاومة تساوي مقاومة المكون المراد قياسه"
+          ],
+          correctAnswer: 2,
+          explanation: "الفولتميتر المثالي له مقاومة لانهائية لسحب تيار ضئيل جداً وعدم إعاقة الدائرة المراد قياسها."
+        }
+      },
+      // Question 58: True/False - Electric Field in Conductor
+      {
+        id: 58,
+        type: 'truefalse',
+        en: {
+          question: "Inside a conductor in electrostatic equilibrium, the electric field is zero.",
+          correctAnswer: true,
+          explanation: "In electrostatic equilibrium, charges in a conductor redistribute to cancel any internal electric field."
+        },
+        ar: {
+          question: "داخل موصل في حالة اتزان كهربائي ساكن، المجال الكهربائي صفراً.",
+          correctAnswer: true,
+          explanation: "في حالة الاتزان الكهربائي الساكن، تعيد الشحنات في الموصل توزيع نفسها لإلغاء أي مجال كهربائي داخلي."
+        }
+      },
+      // Question 59: MCQ - Charge Transfer
+      {
+        id: 59,
+        type: 'mcq',
+        en: {
+          question: "When a neutral object is charged by contact with a negatively charged rod:",
+          options: [
+            "Electrons move from the rod to the object",
+            "Protons move from the rod to the object",
+            "Electrons move from the object to the rod",
+            "The object becomes positively charged"
+          ],
+          correctAnswer: 0,
+          explanation: "Charging by contact involves transfer of electrons. A negatively charged rod has excess electrons that move to the neutral object."
+        },
+        ar: {
+          question: "عندما يشحن جسم متعادل بالتماس مع قضيب مشحون سلبياً:",
+          options: [
+            "تتحرك الإلكترونات من القضيب إلى الجسم",
+            "تتحرك البروتونات من القضيب إلى الجسم",
+            "تتحرك الإلكترونات من الجسم إلى القضيب",
+            "يصبح الجسم مشحوناً موجباً"
+          ],
+          correctAnswer: 0,
+          explanation: "الشحن بالتماس يتضمن انتقال الإلكترونات. القضيب المشحون سلبياً يحتوي على فائض من الإلكترونات التي تتحرك إلى الجسم المتعادل."
+        }
+      },
+      // Question 60: True/False - Induction Charging
+      {
+        id: 60,
+        type: 'truefalse',
+        en: {
+          question: "Charging by induction requires physical contact between the charged object and the neutral object.",
+          correctAnswer: false,
+          explanation: "Charging by induction works WITHOUT physical contact. A charged object brought near a conductor causes charge separation, and grounding one side creates net charge."
+        },
+        ar: {
+          question: "الشحن بالتحريض يتطلب تماساً فيزيائياً بين الجسم المشحون والجسم المتعادل.",
+          correctAnswer: false,
+          explanation: "الشحن بالتحريض يعمل بدون تماس فيزيائي. جسم مشحون يقترب من موصل يسبب فصل الشحنات، وتوصيل أحد الجانبين بالأرض يخلق شحنة صافية."
+        }
+      },
+      // Question 61: MCQ - Electric Dipole
+      {
+        id: 61,
+        type: 'mcq',
+        en: {
+          question: "An electric dipole consists of:",
+          options: [
+            "Two equal positive charges separated by a distance",
+            "Two equal negative charges separated by a distance",
+            "Two equal but opposite charges separated by a small distance",
+            "A single point charge"
+          ],
+          correctAnswer: 2,
+          explanation: "An electric dipole has two charges of equal magnitude but opposite sign (+q and -q) separated by distance d."
+        },
+        ar: {
+          question: "ثنائي القطب الكهربائي يتكون من:",
+          options: [
+            "شحنتين موجبتين متساويتين مفصولتين بمسافة",
+            "شحنتين سالبتين متساويتين مفصولتين بمسافة",
+            "شحنتين متساويتين ومعاكستين مفصولتين بمسافة صغيرة",
+            "شحنة نقطية واحدة"
+          ],
+          correctAnswer: 2,
+          explanation: "ثنائي القطب الكهربائي يحتوي على شحنتين متساويتين في المقدار ومعاكسين في الإشارة (+q و -q) مفصولتين بمسافة d."
+        }
+      },
+      // Question 62: True/False - Dipole in Uniform Field
+      {
+        id: 62,
+        type: 'truefalse',
+        en: {
+          question: "A dipole placed in a uniform electric field experiences a net force but no torque.",
+          correctAnswer: false,
+          explanation: "In a uniform field, a dipole experiences ZERO net force but DOES experience torque that aligns it with the field."
+        },
+        ar: {
+          question: "ثنائي القطب الموضوع في مجال كهربائي منتظم يتعرض لقوة محصلة ولكن بدون عزم دوران.",
+          correctAnswer: false,
+          explanation: "في مجال منتظم، يتعرض ثنائي القطب لقوة محصلة صفرية ولكنه يتعرض لعزم دوران يوجهه مع اتجاه المجال."
+        }
+      },
+      // Question 63: MCQ - Gauss's Law Application
+      {
+        id: 63,
+        type: 'mcq',
+        en: {
+          question: "Gauss's Law is most useful for calculating electric fields when there is:",
+          options: [
+            "No symmetry",
+            "High symmetry (spherical, cylindrical, or planar)",
+            "Only point charges",
+            "Time-varying fields"
+          ],
+          correctAnswer: 1,
+          explanation: "Gauss's Law simplifies E-field calculations for charge distributions with high symmetry where the field direction and magnitude are predictable."
+        },
+        ar: {
+          question: "قانون جاوس أكثر فائدة لحساب المجالات الكهربائية عندما يكون هناك:",
+          options: [
+            "لا تناظر",
+            "تناظر عالي (كروي، أسطواني، أو مستوي)",
+            "شحنات نقطية فقط",
+            "حقول متغيرة زمنياً"
+          ],
+          correctAnswer: 1,
+          explanation: "يُبسط قانون جاوس حسابات المجال الكهربائي لتوزيعات الشحنة ذات التناظر العالي حيث يكون اتجاه المجال ومقداره قابلين للتنبؤ."
+        }
+      },
+      // Question 64: True/False - Flux Through Closed Surface
+      {
+        id: 64,
+        type: 'truefalse',
+        en: {
+          question: "The net electric flux through any closed surface is proportional to the net charge enclosed by that surface.",
+          correctAnswer: true,
+          explanation: "This is Gauss's Law: Φ = Q_enclosed/ε₀. Flux depends only on enclosed charge, not on shape of surface or external charges."
+        },
+        ar: {
+          question: "الفيض الكهربائي الصافي خلال أي سطح مغلق يتناسب مع الشحنة الصافية المحصورة داخل ذلك السطح.",
+          correctAnswer: true,
+          explanation: "هذا هو قانون جاوس: Φ = Q_محصورة/ε₀. الفيض يعتمد فقط على الشحنة المحصورة، وليس على شكل السطح أو الشحنات الخارجية."
+        }
+      },
+      // Question 65: MCQ - Electric Potential Zero Point
+      {
+        id: 65,
+        type: 'mcq',
+        en: {
+          question: "For a single positive point charge, the electric potential is zero at:",
+          options: [
+            "The location of the charge",
+            "A distance of 1 meter from the charge",
+            "Infinity",
+            "The surface of the charge"
+          ],
+          correctAnswer: 2,
+          explanation: "By convention, V = 0 at infinity for localized charge distributions. V = kq/r approaches 0 as r → ∞."
+        },
+        ar: {
+          question: "لشحنة نقطية موجبة واحدة، الجهد الكهربائي صفراً عند:",
+          options: [
+            "موقع الشحنة",
+            "مسافة متر واحد من الشحنة",
+            "اللانهاية",
+            "سطح الشحنة"
+          ],
+          correctAnswer: 2,
+          explanation: "بحسب الاتفاق، V = 0 عند اللانهاية لتوزيعات الشحنة الموضعية. V = kq/r تقترب من الصفر عندما r → ∞."
+        }
+      },
+      // Question 66: True/False - Potential and Field Relation
+      {
+        id: 66,
+        type: 'truefalse',
+        en: {
+          question: "The electric field points in the direction of decreasing electric potential.",
+          correctAnswer: true,
+          explanation: "E = -∇V, so the electric field points 'downhill' in the direction of steepest decrease in potential."
+        },
+        ar: {
+          question: "المجال الكهربائي يشير في اتجاه نقصان الجهد الكهربائي.",
+          correctAnswer: true,
+          explanation: "E = -∇V، لذا فإن المجال الكهربائي يشير 'نازلاً' في اتجاه أقصى نقصان في الجهد."
+        }
+      },
+      // Question 67: MCQ - Capacitor Energy Storage
+      {
+        id: 67,
+        type: 'mcq',
+        en: {
+          question: "Where is the energy stored in a charged capacitor?",
+          options: [
+            "In the metal plates",
+            "In the connecting wires",
+            "In the electric field between the plates",
+            "In the battery that charged it"
+          ],
+          correctAnswer: 2,
+          explanation: "Energy is stored in the electric field established between the capacitor plates. Energy density u = ½ε₀E²."
+        },
+        ar: {
+          question: "أين تُخزن الطاقة في مكثف مشحون؟",
+          options: [
+            "في الألواح المعدنية",
+            "في الأسلاك الموصلة",
+            "في المجال الكهربائي بين الألواح",
+            "في البطارية التي شحنته"
+          ],
+          correctAnswer: 2,
+          explanation: "تُخزن الطاقة في المجال الكهربائي المنشأ بين لوحي المكثف. كثافة الطاقة u = ½ε₀E²."
+        }
+      },
+      // Question 68: True/False - Dielectric Breakdown
+      {
+        id: 68,
+        type: 'truefalse',
+        en: {
+          question: "Every dielectric material has a maximum electric field it can withstand before breakdown occurs.",
+          correctAnswer: true,
+          explanation: "Dielectric strength is the maximum field a material can withstand without becoming conductive (breakdown)."
+        },
+        ar: {
+          question: "كل مادة عازلة لها أقصى مجال كهربائي يمكنها تحمله قبل حدوث انهيار.",
+          correctAnswer: true,
+          explanation: "شدة العزل هي أقصى مجال يمكن أن تتحمله المادة دون أن تصبح موصلة (انهيار)."
+        }
+      },
+      // Question 69: MCQ - Temperature Coefficient
+      {
+        id: 69,
+        type: 'mcq',
+        en: {
+          question: "For most metals, the temperature coefficient of resistance (α) is:",
+          options: [
+            "Zero",
+            "Negative",
+            "Positive",
+            "Infinite"
+          ],
+          correctAnswer: 2,
+          explanation: "For metals, α > 0: resistance increases with temperature due to increased electron scattering from lattice vibrations."
+        },
+        ar: {
+          question: "لأغلب الفلزات، معامل المقاومة الحراري (α) هو:",
+          options: [
+            "صفراً",
+            "سالباً",
+            "موجباً",
+            "لانهائياً"
+          ],
+          correctAnswer: 2,
+          explanation: "للفلزات، α > 0: المقاومة تزداد مع درجة الحرارة بسبب زيادة تبعثر الإلكترونات من اهتزازات الشبكة البلورية."
+        }
+      },
+      // Question 70: True/False - Semiconductors Resistance
+      {
+        id: 70,
+        type: 'truefalse',
+        en: {
+          question: "For semiconductors, resistance typically decreases as temperature increases.",
+          correctAnswer: true,
+          explanation: "Semiconductors have negative temperature coefficient: higher temperature creates more charge carriers (electrons/holes), decreasing resistance."
+        },
+        ar: {
+          question: "لأشباه الموصلات، تقل المقاومة عادة مع زيادة درجة الحرارة.",
+          correctAnswer: true,
+          explanation: "أشباه الموصلات لها معامل حراري سالب: درجة الحرارة الأعلى تخلق حاملات شحنة أكثر (إلكترونات/ثقوب)، مما يقلل المقاومة."
+        }
+      },
+      // Question 71: MCQ - Battery Energy Conversion
+      {
+        id: 71,
+        type: 'mcq',
+        en: {
+          question: "A battery converts which form of energy to electrical energy?",
+          options: [
+            "Mechanical energy",
+            "Thermal energy",
+            "Chemical energy",
+            "Nuclear energy"
+          ],
+          correctAnswer: 2,
+          explanation: "Batteries convert stored chemical energy into electrical energy through electrochemical reactions."
+        },
+        ar: {
+          question: "البطارية تحول أي شكل من أشكال الطاقة إلى طاقة كهربائية؟",
+          options: [
+            "طاقة ميكانيكية",
+            "طاقة حرارية",
+            "طاقة كيميائية",
+            "طاقة نووية"
+          ],
+          correctAnswer: 2,
+          explanation: "البطاريات تحول الطاقة الكيميائية المخزنة إلى طاقة كهربائية من خلال تفاعلات كهروكيميائية."
+        }
+      },
+      // Question 72: True/False - Kirchhoff's Current Law
+      {
+        id: 72,
+        type: 'truefalse',
+        en: {
+          question: "Kirchhoff's Current Law states that the sum of currents entering a junction equals the sum of currents leaving it.",
+          correctAnswer: true,
+          explanation: "KCL is based on conservation of charge: charge cannot accumulate at a junction, so ΣI_in = ΣI_out."
+        },
+        ar: {
+          question: "ينص قانون كيرشوف للتيار على أن مجموع التيارات الداخلة إلى عقدة يساوي مجموع التيارات الخارجة منها.",
+          correctAnswer: true,
+          explanation: "قانون كيرشوف للتيار مبني على حفظ الشحنة: الشحنة لا يمكن أن تتراكم عند عقدة، لذا ΣI_داخل = ΣI_خارج."
+        }
+      },
+      // Question 73: MCQ - Electric Field Inside Conductor
+      {
+        id: 73,
+        type: 'mcq',
+        en: {
+          question: "In electrostatic equilibrium, the electric field inside a conductor is:",
+          options: [
+            "Constant and non-zero",
+            "Proportional to the charge density",
+            "Zero",
+            "Perpendicular to the surface"
+          ],
+          correctAnswer: 2,
+          explanation: "Free charges in a conductor redistribute until the internal electric field is zero, achieving electrostatic equilibrium."
+        },
+        ar: {
+          question: "في حالة الاتزان الكهربائي الساكن، المجال الكهربائي داخل الموصل هو:",
+          options: [
+            "ثابت وغير صفري",
+            "يتناسب مع كثافة الشحنة",
+            "صفراً",
+            "عمودي على السطح"
+          ],
+          correctAnswer: 2,
+          explanation: "تُعيد الشحنات الحرة في الموصل توزيع نفسها حتى يصبح المجال الكهربائي الداخلي صفراً، محققة الاتزان الكهربائي الساكن."
+        }
+      },
+      // Question 74: True/False - Surface Charge on Conductor
+      {
+        id: 74,
+        type: 'truefalse',
+        en: {
+          question: "Excess charge on a conductor in equilibrium resides entirely on its outer surface.",
+          correctAnswer: true,
+          explanation: "Due to mutual repulsion, excess charges move to the outer surface of a conductor until equilibrium is reached."
+        },
+        ar: {
+          question: "الشحنة الزائدة على موصل في حالة اتزان تقع بالكامل على سطحه الخارجي.",
+          correctAnswer: true,
+          explanation: "بسبب التنافر المتبادل، تتحرك الشحنات الزائدة إلى السطح الخارجي للموصل حتى تتحقق حالة الاتزان."
+        }
+      },
+      // Question 75: MCQ - Field at Conductor Surface
+      {
+        id: 75,
+        type: 'mcq',
+        en: {
+          question: "Just outside the surface of a charged conductor, the electric field is:",
+          options: [
+            "Zero",
+            "Parallel to the surface",
+            "Perpendicular to the surface",
+            "Tangential to the surface"
+          ],
+          correctAnswer: 2,
+          explanation: "At equilibrium, the electric field at a conductor's surface must be perpendicular to prevent charge movement along the surface."
+        },
+        ar: {
+          question: "مباشرة خارج سطح موصل مشحون، المجال الكهربائي هو:",
+          options: [
+            "صفراً",
+            "موازياً للسطح",
+            "عمودياً على السطح",
+            "مماساً للسطح"
+          ],
+          correctAnswer: 2,
+          explanation: "عند الاتزان، يجب أن يكون المجال الكهربائي عند سطح الموصل عمودياً لمنع حركة الشحنة على طول السطح."
+        }
+      },
+      // Question 76: True/False - Potential on Conductor Surface
+      {
+        id: 76,
+        type: 'truefalse',
+        en: {
+          question: "All points on the surface of a charged conductor in equilibrium are at the same electric potential.",
+          correctAnswer: true,
+          explanation: "A conductor is an equipotential surface in electrostatic equilibrium; otherwise charges would move."
+        },
+        ar: {
+          question: "جميع النقاط على سطح موصل مشحون في حالة اتزان تكون عند نفس الجهد الكهربائي.",
+          correctAnswer: true,
+          explanation: "الموصل هو سطح تكافؤ جهد في حالة الاتزان الكهربائي الساكن؛ وإلا لتحركت الشحنات."
+        }
+      },
+      // Question 77: MCQ - Lightning Rod Function
+      {
+        id: 77,
+        type: 'mcq',
+        en: {
+          question: "A lightning rod protects a building by:",
+          options: [
+            "Absorbing all lightning strikes",
+            "Preventing charge buildup in clouds",
+            "Providing a low-resistance path to ground for discharge",
+            "Neutralizing atmospheric electricity"
+          ],
+          correctAnswer: 2,
+          explanation: "Lightning rods provide a preferred, low-resistance path for lightning current to safely reach the ground, bypassing the structure."
+        },
+        ar: {
+          question: "قضيب الصاعقة يحمي المبنى عن طريق:",
+          options: [
+            "امتصاص جميع ضربات الصاعقة",
+            "منع تراكم الشحنة في السحب",
+            "توفير مسار منخفض المقاومة إلى الأرض للتفريغ",
+            "تعادل الكهرباء الجوية"
+          ],
+          correctAnswer: 2,
+          explanation: "قضبان الصواعق توفر مساراً مفضلاً منخفض المقاومة لتيار الصاعقة للوصول بأمان إلى الأرض، متجاوزة الهيكل."
+        }
+      },
+      // Question 78: True/False - Faraday Cage
+      {
+        id: 78,
+        type: 'truefalse',
+        en: {
+          question: "A Faraday cage shields its interior from external static electric fields.",
+          correctAnswer: true,
+          explanation: "A conducting enclosure (Faraday cage) redistributes external charges to cancel the field inside, providing electrostatic shielding."
+        },
+        ar: {
+          question: "قفص فاراداي يعزل داخله عن المجالات الكهربائية الساكنة الخارجية.",
+          correctAnswer: true,
+          explanation: "الغلاف الموصل (قفص فاراداي) يعيد توزيع الشحنات الخارجية لإلغاء المجال داخله، مما يوفر عزلاً كهربائياً ساكناً."
+        }
+      },
+      // Question 79: MCQ - Electron Flow vs Conventional Current
+      {
+        id: 79,
+        type: 'mcq',
+        en: {
+          question: "In a metal wire, the direction of electron flow is:",
+          options: [
+            "The same as conventional current direction",
+            "Opposite to conventional current direction",
+            "Perpendicular to conventional current",
+            "Random and unpredictable"
+          ],
+          correctAnswer: 1,
+          explanation: "Electrons (negative) flow opposite to conventional current direction, which is defined as the direction positive charges would move."
+        },
+        ar: {
+          question: "في سلك معدني، اتجاه تدفق الإلكترونات هو:",
+          options: [
+            "نفس اتجاه التيار التقليدي",
+            "عكس اتجاه التيار التقليدي",
+            "عمودي على التيار التقليدي",
+            "عشوائي وغير قابل للتنبؤ"
+          ],
+          correctAnswer: 1,
+          explanation: "تدفق الإلكترونات (سالبة) عكس اتجاه التيار التقليدي، الذي يُعرّف بأنه الاتجاه الذي تتحرك فيه الشحنات الموجبة."
+        }
+      },
+      // Question 80: True/False - Drift Velocity
+      {
+        id: 80,
+        type: 'truefalse',
+        en: {
+          question: "The drift velocity of electrons in a conductor is typically very slow (mm/s), despite electricity seeming 'instantaneous'.",
+          correctAnswer: true,
+          explanation: "Electron drift velocity is slow (mm/s), but the electric field that drives them propagates near light speed, causing immediate current flow throughout the circuit."
+        },
+        ar: {
+          question: "سرعة الانجراف للإلكترونات في الموصل بطيئة جداً عادة (ملم/ثانية)، رغم أن الكهرباء تبدو 'فورية'.",
+          correctAnswer: true,
+          explanation: "سرعة انجراف الإلكترونات بطيئة (ملم/ثانية)، لكن المجال الكهربائي الذي يدفعها ينتشر بسرعة قريبة من سرعة الضوء، مما يسبب تدفق التيار الفوري في جميع أنحاء الدائرة."
+        }
+      },
+      // Question 81: MCQ - Power Dissipation
+      {
+        id: 81,
+        type: 'mcq',
+        en: {
+          question: "The power dissipated as heat in a resistor is given by:",
+          options: [
+            "P = IV only",
+            "P = I²R only",
+            "P = V²/R only",
+            "All of the above (P = IV = I²R = V²/R)"
+          ],
+          correctAnswer: 3,
+          explanation: "All three expressions are equivalent via Ohm's Law (V = IR): P = IV = I(IR) = I²R = (V/R)V = V²/R."
+        },
+        ar: {
+          question: "القدرة المبددة كحرارة في مقاومة تُعطى بالعلاقة:",
+          options: [
+            "P = IV فقط",
+            "P = I²R فقط",
+            "P = V²/R فقط",
+            "جميع ما سبق (P = IV = I²R = V²/R)"
+          ],
+          correctAnswer: 3,
+          explanation: "العلاقات الثلاث متكافئة عبر قانون أوم (V = IR): P = IV = I(IR) = I²R = (V/R)V = V²/R."
+        }
+      },
+      // Question 82: True/False - Joule Heating
+      {
+        id: 82,
+        type: 'truefalse',
+        en: {
+          question: "Joule heating is the process where electrical energy is converted to thermal energy in a resistor.",
+          correctAnswer: true,
+          explanation: "Joule heating (or ohmic heating) occurs when charge carriers collide with atoms in a resistive material, transferring kinetic energy as heat."
+        },
+        ar: {
+          question: "التسخين الجولي هو العملية التي تتحول فيها الطاقة الكهربائية إلى طاقة حرارية في مقاومة.",
+          correctAnswer: true,
+          explanation: "يحدث التسخين الجولي (أو التسخين الأومي) عندما يصطدم حاملو الشحنة بالذرات في المادة المقاومة، منقلاً الطاقة الحركية كحرارة."
+        }
+      },
+      // Question 83: MCQ - Series Resistors
+      {
+        id: 83,
+        type: 'mcq',
+        en: {
+          question: "For resistors connected in series, the equivalent resistance is:",
+          options: [
+            "Less than the smallest individual resistance",
+            "Equal to the average of all resistances",
+            "Greater than the largest individual resistance",
+            "Equal to the resistance of the largest resistor"
+          ],
+          correctAnswer: 2,
+          explanation: "For series: R_eq = R₁ + R₂ + R₃ + ... The equivalent resistance is always greater than any individual resistance."
+        },
+        ar: {
+          question: "للمقاومات المتصلة على التوالي، المقاومة المكافئة هي:",
+          options: [
+            "أقل من أصغر مقاومة فردية",
+            "تساوي متوسط جميع المقاومات",
+            "أكبر من أكبر مقاومة فردية",
+            "تساوي مقاومة أكبر مقاومة"
+          ],
+          correctAnswer: 2,
+          explanation: "للتوصيل على التوالي: R_مكافئة = R₁ + R₂ + R₃ + ... المقاومة المكافئة تكون دائماً أكبر من أي مقاومة فردية."
+        }
+      },
+      // Question 84: True/False - Parallel Resistors Current
+      {
+        id: 84,
+        type: 'truefalse',
+        en: {
+          question: "In a parallel circuit, the voltage across each resistor is the same, but currents may differ.",
+          correctAnswer: true,
+          explanation: "Parallel components share the same two nodes, so they have identical voltage. Current divides based on resistance (I = V/R)."
+        },
+        ar: {
+          question: "في الدائرة المتوازية، فرق الجهد عبر كل مقاومة هو نفسه، لكن التيارات قد تختلف.",
+          correctAnswer: true,
+          explanation: "المكونات المتوازية تشترك في العقدتين نفسهما، لذا يكون لها نفس فرق الجهد. ينقسم التيار حسب المقاومة (I = V/R)."
+        }
+      },
+      // Question 85: MCQ - Grounding Purpose
+      {
+        id: 85,
+        type: 'mcq',
+        en: {
+          question: "The primary purpose of electrical grounding is:",
+          options: [
+            "To increase circuit resistance",
+            "To provide a reference zero potential and safety path for fault currents",
+            "To reduce power consumption",
+            "To increase current flow"
+          ],
+          correctAnswer: 1,
+          explanation: "Grounding provides a safe path for fault currents to prevent electric shock and establishes a common reference point (zero potential) for circuits."
+        },
+        ar: {
+          question: "الغرض الأساسي للتوصيل بالأرض في الكهرباء هو:",
+          options: [
+            "زيادة مقاومة الدائرة",
+            "توفير جهد مرجعي صفري ومسار آمن لتيارات العطل",
+            "تقليل استهلاك القدرة",
+            "زيادة تدفق التيار"
+          ],
+          correctAnswer: 1,
+          explanation: "يوفر التوصيل بالأرض مساراً آمناً لتيارات العطل لمنع الصعق الكهربائي، ويوفر نقطة مرجعية مشتركة (جهد صفري) للدوائر."
+        }
+      },
+      // Question 86: True/False - Electric Field Lines Never Cross
+      {
+        id: 86,
+        type: 'truefalse',
+        en: {
+          question: "Electric field lines never cross each other.",
+          correctAnswer: true,
+          explanation: "If field lines crossed, it would imply two different field directions at the same point, which is physically impossible."
+        },
+        ar: {
+          question: "خطوط المجال الكهربائي لا تتقاطع أبداً مع بعضها البعض.",
+          correctAnswer: true,
+          explanation: "إذا تقاطعت خطوط المجال، فهذا يعني وجود اتجاهين مختلفين للمجال عند نفس النقطة، وهو أمر مستحيل فيزيائياً."
+        }
+      },
+      // Question 87: MCQ - Equipotential Surfaces and Field Lines
+      {
+        id: 87,
+        type: 'mcq',
+        en: {
+          question: "Equipotential surfaces are always:",
+          options: [
+            "Parallel to electric field lines",
+            "Perpendicular to electric field lines",
+            "At 45° to electric field lines",
+            "Coincident with electric field lines"
+          ],
+          correctAnswer: 1,
+          explanation: "No work is done moving along an equipotential surface, so the electric field (which does work) must be perpendicular to it."
+        },
+        ar: {
+          question: "الأسطح متساوية الجهد تكون دائماً:",
+          options: [
+            "موازية لخطوط المجال الكهربائي",
+            "عمودية على خطوط المجال الكهربائي",
+            "بزاوية 45° على خطوط المجال الكهربائي",
+            "متطابقة مع خطوط المجال الكهربائي"
+          ],
+          correctAnswer: 1,
+          explanation: "لا يُبذل شغل عند التحرك على طول سطح متساوي الجهد، لذا يجب أن يكون المجال الكهربائي (الذي يبذل الشغل) عمودياً عليه."
+        }
+      },
+      // Question 88: True/False - Potential Difference Path Independence
+      {
+        id: 88,
+        type: 'truefalse',
+        en: {
+          question: "The potential difference between two points is independent of the path taken between them.",
+          correctAnswer: true,
+          explanation: "Electric force is conservative, so potential difference depends only on start and end points, not the path between them."
+        },
+        ar: {
+          question: "فرق الجهد بين نقطتين لا يعتمد على المسار المتخذ بينهما.",
+          correctAnswer: true,
+          explanation: "القوة الكهربائية محافظة، لذا يعتمد فرق الجهد فقط على نقطتي البداية والنهاية، وليس على المسار بينهما."
+        }
+      },
+      // Question 89: MCQ - Capacitor Discharge
+      {
+        id: 89,
+        type: 'mcq',
+        en: {
+          question: "When a charged capacitor discharges through a resistor, the charge decreases:",
+          options: [
+            "Linearly with time",
+            "Exponentially with time",
+            "As the square of time",
+            "Instantaneously"
+          ],
+          correctAnswer: 1,
+          explanation: "Capacitor discharge follows q(t) = q₀e^(-t/RC), an exponential decay with time constant τ = RC."
+        },
+        ar: {
+          question: "عندما يفرغ مكثف مشحون خلال مقاومة، تقل الشحنة:",
+          options: [
+            "خطياً مع الزمن",
+            "أسياً مع الزمن",
+            "كمربع الزمن",
+            "فوريًا"
+          ],
+          correctAnswer: 1,
+          explanation: "تفريغ المكثف يتبع العلاقة q(t) = q₀e^(-t/RC)، وهو تناقص أسي مع ثابت زمني τ = RC."
+        }
+      },
+      // Question 90: True/False - Time Constant Meaning
+      {
+        id: 90,
+        type: 'truefalse',
+        en: {
+          question: "The time constant τ = RC represents the time for a capacitor to charge to approximately 63% of its maximum value.",
+          correctAnswer: true,
+          explanation: "At t = τ, q = Q_max(1 - e⁻¹) ≈ 0.632Q_max. After 5τ, the capacitor is >99% charged."
+        },
+        ar: {
+          question: "ثابت الزمن τ = RC يمثل الزمن اللازم لشحن المكثف إلى حوالي 63% من قيمته القصوى.",
+          correctAnswer: true,
+          explanation: "عند t = τ، q = Q_كبير(1 - e⁻¹) ≈ 0.632Q_كبير. بعد 5τ، يكون المكثف مشحوناً بأكثر من 99%."
+        }
+      },
+      // Question 91: MCQ - Electric Field Units (Alternative)
+      {
+        id: 91,
+        type: 'mcq',
+        en: {
+          question: "Which of the following is NOT a valid unit for electric field strength?",
+          options: [
+            "N/C",
+            "V/m",
+            "J/C",
+            "All are valid units"
+          ],
+          correctAnswer: 2,
+          explanation: "J/C is the unit for electric potential (volt), not electric field. E-field units: N/C or V/m (equivalent since 1 V/m = 1 N/C)."
+        },
+        ar: {
+          question: "أي من التالي ليس وحدة صحيحة لشدة المجال الكهربائي؟",
+          options: [
+            "N/C",
+            "V/m",
+            "J/C",
+            "جميعها وحدات صحيحة"
+          ],
+          correctAnswer: 2,
+          explanation: "J/C هي وحدة الجهد الكهربائي (فولت)، وليس شدة المجال. وحدات المجال: N/C أو V/m (مكافئتان حيث 1 V/m = 1 N/C)."
+        }
+      },
+      // Question 92: True/False - Work in Closed Path
+      {
+        id: 92,
+        type: 'truefalse',
+        en: {
+          question: "The net work done by the electric field when moving a charge around any closed path is zero.",
+          correctAnswer: true,
+          explanation: "Electric fields are conservative: W = ∮F·dl = q∮E·dl = 0 for any closed path. This is why potential is well-defined."
+        },
+        ar: {
+          question: "الشغل الصافي الذي يبذله المجال الكهربائي عند نقل شحنة حول أي مسار مغلق هو صفر.",
+          correctAnswer: true,
+          explanation: "المجالات الكهربائية محافظة: W = ∮F·dl = q∮E·dl = 0 لأي مسار مغلق. لهذا السبب يكون الجهد معرّفاً جيداً."
+        }
+      },
+      // Question 93: MCQ - Point Charge Field
+      {
+        id: 93,
+        type: 'mcq',
+        en: {
+          question: "The electric field magnitude at distance r from a point charge q is proportional to:",
+          options: [
+            "r",
+            "1/r",
+            "1/r²",
+            "r²"
+          ],
+          correctAnswer: 2,
+          explanation: "Coulomb's Law gives E = k|q|/r², so field strength is inversely proportional to the square of distance."
+        },
+        ar: {
+          question: "شدة المجال الكهربائي عند مسافة r من شحنة نقطية q تتناسب مع:",
+          options: [
+            "r",
+            "1/r",
+            "1/r²",
+            "r²"
+          ],
+          correctAnswer: 2,
+          explanation: "يعطي قانون كولوم E = k|q|/r²، لذا فإن شدة المجال تتناسب عكسياً مع مربع المسافة."
+        }
+      },
+      // Question 94: True/False - Field Inside Hollow Conductor
+      {
+        id: 94,
+        type: 'truefalse',
+        en: {
+          question: "The electric field inside a hollow cavity within a conductor is zero, even if the conductor is charged.",
+          correctAnswer: true,
+          explanation: "In electrostatic equilibrium, the field inside any cavity within a conductor is zero regardless of external fields or conductor charge."
+        },
+        ar: {
+          question: "المجال الكهربائي داخل تجويف مجوف داخل موصل هو صفراً، حتى لو كان الموصل مشحوناً.",
+          correctAnswer: true,
+          explanation: "في حالة الاتزان الكهربائي الساكن، المجال داخل أي تجويف داخل موصل هو صفراً بغض النظر عن المجالات الخارجية أو شحنة الموصل."
+        }
+      },
+      // Question 95: MCQ - Capacitance Dependence
+      {
+        id: 95,
+        type: 'mcq',
+        en: {
+          question: "The capacitance of a parallel-plate capacitor depends on:",
+          options: [
+            "The charge on the plates",
+            "The voltage between plates",
+            "Plate area, separation, and dielectric material",
+            "The current flowing through it"
+          ],
+          correctAnswer: 2,
+          explanation: "C = Kε₀A/d depends only on geometry (A, d) and dielectric (K), NOT on charge or voltage. C is a geometric property."
+        },
+        ar: {
+          question: "السعة الكهربائية لمكثف الألواح المتوازية تعتمد على:",
+          options: [
+            "الشحنة على الألواح",
+            "فرق الجهد بين الألواح",
+            "مساحة الألواح، البعد بينهما، ومادة العزل",
+            "التيار المار خلاله"
+          ],
+          correctAnswer: 2,
+          explanation: "C = Kε₀A/d تعتمد فقط على الهندسة (A، d) والعازل (K)، وليس على الشحنة أو الجهد. السعة خاصية هندسية."
+        }
+      },
+      // Question 96: True/False - Capacitor Charge Storage
+      {
+        id: 96,
+        type: 'truefalse',
+        en: {
+          question: "A capacitor stores equal amounts of positive and negative charge on its two plates.",
+          correctAnswer: true,
+          explanation: "One plate has +Q, the other has -Q. The net charge is zero, but energy is stored in the electric field between them."
+        },
+        ar: {
+          question: "المكثف يخزن كميات متساوية من الشحنة الموجبة والسالبة على لوحيه.",
+          correctAnswer: true,
+          explanation: "لوح واحد يحتوي على +Q، والآخر يحتوي على -Q. الشحنة الصافية صفراً، لكن الطاقة مخزنة في المجال الكهربائي بينهما."
+        }
+      },
+      // Question 97: MCQ - Ohm's Law Applicability
+      {
+        id: 97,
+        type: 'mcq',
+        en: {
+          question: "Ohm's Law (V = IR) applies to:",
+          options: [
+            "All electrical devices under all conditions",
+            "Only resistors at constant temperature",
+            "Only metallic conductors",
+            "Only DC circuits"
+          ],
+          correctAnswer: 1,
+          explanation: "Ohm's Law applies to ohmic materials (like resistors) under constant physical conditions (especially temperature). Non-ohmic devices (diodes, transistors) don't obey it."
+        },
+        ar: {
+          question: "ينطبق قانون أوم (V = IR) على:",
+          options: [
+            "جميع الأجهزة الكهربائية تحت جميع الظروف",
+            "المقاومات فقط عند درجة حرارة ثابتة",
+            "الموصلات الفلزية فقط",
+            "الدوائر ذات التيار المستمر فقط"
+          ],
+          correctAnswer: 1,
+          explanation: "ينطبق قانون أوم على المواد الأومية (مثل المقاومات) تحت ظروف فيزيائية ثابتة (خاصة درجة الحرارة). الأجهزة غير الأومية (الدايودات، الترانزستورات) لا تطيعه."
+        }
+      },
+      // Question 98: True/False - Resistance and Dimensions
+      {
+        id: 98,
+        type: 'truefalse',
+        en: {
+          question: "Doubling both the length and cross-sectional area of a wire leaves its resistance unchanged.",
+          correctAnswer: true,
+          explanation: "R = ρL/A. If L → 2L and A → 2A, then R_new = ρ(2L)/(2A) = ρL/A = R_original."
+        },
+        ar: {
+          question: "مضاعفة كل من طول السلك والمساحة المقطعية له تبقي مقاومته دون تغيير.",
+          correctAnswer: true,
+          explanation: "R = ρL/A. إذا أصبح L → 2L و A → 2A، فإن R_جديد = ρ(2L)/(2A) = ρL/A = R_أصلي."
+        }
+      },
+      // Question 99: MCQ - Electric Potential Scalar
+      {
+        id: 99,
+        type: 'mcq',
+        en: {
+          question: "Electric potential is a scalar quantity because:",
+          options: [
+            "It has magnitude but no direction",
+            "It is always positive",
+            "It is measured in volts",
+            "It depends on charge magnitude only"
+          ],
+          correctAnswer: 0,
+          explanation: "Potential is scalar: it has magnitude but no direction. This makes calculations easier than with vector electric fields."
+        },
+        ar: {
+          question: "الجهد الكهربائي كمية قياسية لأن:",
+          options: [
+            "له مقدار ولكن بدون اتجاه",
+            "دائمًا موجب",
+            "يُقاس بالفولت",
+            "يعتمد على مقدار الشحنة فقط"
+          ],
+          correctAnswer: 0,
+          explanation: "الجهد كمية قياسية: له مقدار ولكن بدون اتجاه. هذا يجعل الحسابات أسهل من الحقول الكهربائية المتجهة."
+        }
+      },
+      // Question 100: True/False - Field-Potential Relationship
+      {
+        id: 100,
+        type: 'truefalse',
+        en: {
+          question: "If the electric potential is constant throughout a region of space, the electric field in that region must be zero.",
+          correctAnswer: true,
+          explanation: "Since E = -dV/dr, if V is constant (dV/dr = 0), then E = 0. Constant potential implies no field."
+        },
+        ar: {
+          question: "إذا كان الجهد الكهربائي ثابتاً في جميع أنحاء منطقة من الفضاء، فإن المجال الكهربائي في تلك المنطقة يجب أن يكون صفراً.",
+          correctAnswer: true,
+          explanation: "بما أن E = -dV/dr، إذا كان V ثابتاً (dV/dr = 0)، فإن E = 0. الجهد الثابت يعني عدم وجود مجال."
+        }
+      }
+    ];
+
+    let currentQuestionIndex = 0;
+    let userAnswers = [];
+    let language = 'en'; // Default language is English
+    
+    // Initialize the exam
+    function initExam() {
+      // Set up language tabs
+      document.getElementById('english-tab').addEventListener('click', () => switchLanguage('en'));
+      document.getElementById('arabic-tab').addEventListener('click', () => switchLanguage('ar'));
+      
+      // Start with first question
+      showQuestion(currentQuestionIndex);
+      
+      // Set initial language
+      switchLanguage('en');
+    }
+    
+    // Switch language
+    function switchLanguage(lang) {
+      language = lang;
+      
+      // Update tab buttons
+      document.getElementById('english-tab').classList.toggle('active', lang === 'en');
+      document.getElementById('arabic-tab').classList.toggle('active', lang === 'ar');
+      
+      // Update body direction and class
+      document.body.className = lang === 'ar' ? 'language-arabic' : '';
+      
+      // Refresh current question
+      if (document.getElementById('exam-content').children.length > 0) {
+        showQuestion(currentQuestionIndex);
+      }
+    }
+    
+    // Show a specific question
+    function showQuestion(index) {
+      const question = examQuestions[index];
+      const qData = language === 'en' ? question.en : question.ar;
+      const examContent = document.getElementById('exam-content');
+      
+      // Clear previous content
+      examContent.innerHTML = '';
+      
+      // Create question card
+      const questionCard = document.createElement('div');
+      questionCard.className = 'question-card';
+      
+      // Progress bar
+      const progressContainer = document.createElement('div');
+      progressContainer.className = 'progress-container';
+      
+      const progressText = document.createElement('div');
+      progressText.className = 'progress-text';
+      progressText.textContent = `Question ${index + 1} of ${examQuestions.length}`;
+      
+      const progressBar = document.createElement('div');
+      progressBar.className = 'progress-bar';
+      
+      const progressFill = document.createElement('div');
+      progressFill.className = 'progress-fill';
+      progressFill.style.width = `${((index + 1) / examQuestions.length) * 100}%`;
+      
+      progressBar.appendChild(progressFill);
+      progressContainer.appendChild(progressText);
+      progressContainer.appendChild(progressBar);
+      
+      // Question header
+      const questionHeader = document.createElement('h2');
+      questionHeader.className = 'section-title';
+      questionHeader.innerHTML = `<span class="question-number">${index + 1}</span> ${qData.question}`;
+      
+      questionCard.appendChild(progressContainer);
+      questionCard.appendChild(questionHeader);
+      
+      // Question type specific content
+      if (question.type === 'mcq') {
+        const optionsContainer = document.createElement('div');
+        optionsContainer.className = 'options-container';
+        
+        qData.options.forEach((option, optIndex) => {
+          const optionEl = document.createElement('div');
+          optionEl.className = 'option';
+          optionEl.innerHTML = language === 'en' ? 
+            `${String.fromCharCode(65 + optIndex)}. ${option}` : 
+            `${String.fromCharCode(65 + optIndex)}. ${option}`;
+          
+          optionEl.addEventListener('click', () => selectOption(optIndex, optionEl, question));
+          optionsContainer.appendChild(optionEl);
+        });
+        
+        questionCard.appendChild(optionsContainer);
+        
+        // Explanation container (hidden initially)
+        const explanationEl = document.createElement('div');
+        explanationEl.className = 'explanation';
+        explanationEl.id = 'explanation';
+        explanationEl.textContent = qData.explanation;
+        questionCard.appendChild(explanationEl);
+        
+      } else if (question.type === 'truefalse') {
+        const tfContainer = document.createElement('div');
+        tfContainer.className = 'true-false-container';
+        
+        const trueBtn = document.createElement('button');
+        trueBtn.className = 'true-false-btn true-btn';
+        trueBtn.innerHTML = language === 'en' ? 'TRUE<br>✓' : 'صح<br>✓';
+        trueBtn.addEventListener('click', () => selectTrueFalse(true, trueBtn, question));
+        
+        const falseBtn = document.createElement('button');
+        falseBtn.className = 'true-false-btn false-btn';
+        falseBtn.innerHTML = language === 'en' ? 'FALSE<br>✗' : 'خطأ<br>✗';
+        falseBtn.addEventListener('click', () => selectTrueFalse(false, falseBtn, question));
+        
+        tfContainer.appendChild(trueBtn);
+        tfContainer.appendChild(falseBtn);
+        questionCard.appendChild(tfContainer);
+        
+        // Explanation container (hidden initially)
+        const explanationEl = document.createElement('div');
+        explanationEl.className = 'explanation';
+        explanationEl.id = 'explanation';
+        explanationEl.textContent = qData.explanation;
+        questionCard.appendChild(explanationEl);
+      }
+      
+      // Controls
+      const controls = document.createElement('div');
+      controls.className = 'controls';
+      
+      const prevBtn = document.createElement('button');
+      prevBtn.className = 'btn prev-btn';
+      prevBtn.textContent = language === 'en' ? 'Previous' : 'السابق';
+      prevBtn.disabled = index === 0;
+      prevBtn.addEventListener('click', () => {
+        if (index > 0) {
+          currentQuestionIndex--;
+          showQuestion(currentQuestionIndex);
+        }
+      });
+      
+      let actionBtn;
+      if (index === examQuestions.length - 1) {
+        actionBtn = document.createElement('button');
+        actionBtn.className = 'btn submit-btn';
+        actionBtn.textContent = language === 'en' ? 'Submit Exam' : 'تسليم الامتحان';
+        actionBtn.addEventListener('click', submitExam);
+      } else {
+        actionBtn = document.createElement('button');
+        actionBtn.className = 'btn next-btn';
+        actionBtn.textContent = language === 'en' ? 'Next' : 'التالي';
+        actionBtn.disabled = !userAnswers[index];
+        actionBtn.addEventListener('click', () => {
+          currentQuestionIndex++;
+          showQuestion(currentQuestionIndex);
+        });
+      }
+      
+      controls.appendChild(prevBtn);
+      controls.appendChild(actionBtn);
+      
+      questionCard.appendChild(controls);
+      examContent.appendChild(questionCard);
+      
+      // Restore previous answer if exists
+      if (userAnswers[index]) {
+        restoreAnswer(index, questionCard, question);
+      }
+    }
+    
+    // Select MCQ option
+    function selectOption(optionIndex, optionEl, question) {
+      const qData = language === 'en' ? question.en : question.ar;
+      
+      // Remove previous selections
+      document.querySelectorAll('.option').forEach(el => {
+        el.classList.remove('selected', 'correct', 'incorrect');
+      });
+      
+      // Mark selected
+      optionEl.classList.add('selected');
+      
+      // Store answer
+      userAnswers[currentQuestionIndex] = {
+        type: 'mcq',
+        answer: optionIndex,
+        correct: optionIndex === qData.correctAnswer
+      };
+      
+      // Enable next button
+      document.querySelector('.next-btn, .submit-btn').disabled = false;
+      
+      // Show explanation after selection
+      setTimeout(() => {
+        document.getElementById('explanation').classList.add('show');
+        
+        // Color code the answer immediately
+        document.querySelectorAll('.option').forEach((el, idx) => {
+          if (idx === qData.correctAnswer) {
+            el.classList.add('correct');
+          }
+          if (idx === optionIndex && optionIndex !== qData.correctAnswer) {
+            el.classList.add('incorrect');
+          }
+        });
+      }, 300);
+    }
+    
+    // Select True/False with immediate visual feedback
+    function selectTrueFalse(isTrue, buttonEl, question) {
+      const qData = language === 'en' ? question.en : question.ar;
+      
+      // Reset buttons
+      document.querySelectorAll('.true-false-btn').forEach(el => {
+        el.classList.remove('selected', 'correct', 'incorrect');
+      });
+      
+      // Mark selected
+      buttonEl.classList.add('selected');
+      
+      // Store answer
+      const isCorrect = (isTrue === qData.correctAnswer);
+      userAnswers[currentQuestionIndex] = {
+        type: 'truefalse',
+        answer: isTrue,
+        correct: isCorrect
+      };
+      
+      // Enable next button
+      document.querySelector('.next-btn, .submit-btn').disabled = false;
+      
+      // Show explanation and color code with immediate visual feedback
+      setTimeout(() => {
+        document.getElementById('explanation').classList.add('show');
+        
+        // Color code buttons
+        if (qData.correctAnswer) {
+          document.querySelector('.true-btn').classList.add('correct');
+        } else {
+          document.querySelector('.false-btn').classList.add('correct');
+        }
+        
+        if (!isCorrect) {
+          buttonEl.classList.add('incorrect');
+        }
+      }, 100); // Faster feedback for T/F questions
+    }
+    
+    // Restore previous answer when navigating back
+    function restoreAnswer(index, questionCard, question) {
+      const answer = userAnswers[index];
+      const qData = language === 'en' ? question.en : question.ar;
+      
+      if (answer.type === 'mcq') {
+        const options = questionCard.querySelectorAll('.option');
+        options.forEach((el, idx) => {
+          if (idx === answer.answer) {
+            el.classList.add('selected');
+            if (answer.correct) {
+              el.classList.add('correct');
+            } else {
+              el.classList.add('incorrect');
+            }
+          }
+          if (idx === qData.correctAnswer && !answer.correct) {
+            el.classList.add('correct');
+          }
+        });
+        
+        // Show explanation
+        document.getElementById('explanation').classList.add('show');
+        
+      } else if (answer.type === 'truefalse') {
+        const trueBtn = questionCard.querySelector('.true-btn');
+        const falseBtn = questionCard.querySelector('.false-btn');
+        
+        if (answer.answer) {
+          trueBtn.classList.add('selected');
+          if (!answer.correct) trueBtn.classList.add('incorrect');
+        } else {
+          falseBtn.classList.add('selected');
+          if (!answer.correct) falseBtn.classList.add('incorrect');
+        }
+        
+        // Show correct answer
+        if (qData.correctAnswer) {
+          trueBtn.classList.add('correct');
+        } else {
+          falseBtn.classList.add('correct');
+        }
+        
+        // Show explanation
+        document.getElementById('explanation').classList.add('show');
+      }
+    }
+    
+    // Submit exam and show results
+    function submitExam() {
+      // Calculate score
+      const totalQuestions = examQuestions.length;
+      const correctAnswers = userAnswers.filter(a => a && a.correct).length;
+      const score = Math.round((correctAnswers / totalQuestions) * 100);
+      
+      // Determine message
+      let message, messageClass;
+      if (score >= 90) {
+        message = language === 'en' ? 'Excellent!' : 'ممتاز!';
+        messageClass = 'excellent';
+      } else if (score >= 70) {
+        message = language === 'en' ? 'Good Job!' : 'عمل جيد!';
+        messageClass = 'good';
+      } else if (score >= 50) {
+        message = language === 'en' ? 'Needs Improvement' : 'بحاجة للتحسين';
+        messageClass = 'needs-improvement';
+      } else {
+        message = language === 'en' ? 'Study More' : 'بحاجة للمزيد من الدراسة';
+        messageClass = 'needs-improvement';
+      }
+      
+      // Create results page
+      const examContent = document.getElementById('exam-content');
+      examContent.innerHTML = `
+        <div class="score-container">
+          <h2 style="font-size: 2.5rem; margin-bottom: 15px;">${language === 'en' ? 'Exam Results' : 'نتائج الامتحان'}</h2>
+          <div class="score-display">${score}%</div>
+          <div class="score-message ${messageClass}">${message}</div>
+          <div style="font-size: 1.4rem; margin: 20px 0;">
+            ${language === 'en' ? `${correctAnswers} correct out of ${totalQuestions} questions` : `${correctAnswers} إجابة صحيحة من أصل ${totalQuestions} سؤال`}
+          </div>
+          <button class="btn submit-btn" id="restart-btn" style="margin-top: 30px;">
+            ${language === 'en' ? 'Restart Exam' : 'إعادة الامتحان'}
+          </button>
+        </div>
+      `;
+      
+      // Restart button handler
+      document.getElementById('restart-btn').addEventListener('click', () => {
+        userAnswers = [];
+        currentQuestionIndex = 0;
+        showQuestion(currentQuestionIndex);
+      });
+    }
+    
+    // Initialize when DOM is loaded
+    document.addEventListener('DOMContentLoaded', initExam);
+  </script>
+</body>
+</html>
